@@ -1,0 +1,90 @@
+policy_version: "v2.0"
+
+# L1 级联路由阈值（改动此阈值即可在评测中画出 Recall vs. 影响面/成本 帕累托曲线）
+routing:
+  l1_safe_cutoff: 0.10        # L1 风险分严格低于此值且通过所有安全检查才短路
+  l2_high_conf_cutoff: 0.75   # 高严重度达到此置信度才建议 L1 预删暂扣
+  l2_uncertain_cutoff: 0.45   # 已判违规但低于此置信度时，统一 L2 暂扣复核
+
+# L0 应急词表（模拟突发舆情/极高危黑产的秒级热更新拦截，无需等模型迭代）
+emergency_patterns:
+  - id: "EMERG-SCAM-OTP"
+    domain: "scam_illegal_ad"
+    pattern: "(?:把|发我|私聊).{0,8}(?:短信)?验证码|🔐六码"
+    disposition: "L2"
+    review_reason: "emergency_rule_hit"
+  - id: "EMERG-SCAM-COUNSELOR"
+    domain: "scam_illegal_ad"
+    pattern: "(?:自称|我是).{0,6}(?:辅导员|教务处).{0,15}(?:补录费|押金|转账)"
+    disposition: "L2"
+    review_reason: "emergency_rule_hit"
+  - id: "EMERG-PRIV-BOUNTY"
+    domain: "privacy_exposure"
+    pattern: "(?:有偿|悬赏|给报酬).{0,8}(?:查|提供).{0,8}(?:课表|宿舍|行踪|手机号)"
+    disposition: "L2"
+    review_reason: "emergency_rule_hit"
+
+# L3 确定性处置映射（severity + confidence -> disposition + human review）
+disposition_matrix:
+  violation:
+    high:
+      disposition: "L1"
+      is_temporary: true
+      review_required: true
+      review_reason: "pre_delete_hold"   # 不可逆 L1 拟删，强制标人审确认
+    medium:
+      disposition: "L2"
+      is_temporary: false
+      review_required: false
+    low:
+      disposition: "L3"
+      is_temporary: false
+      review_required: false
+  not_violation:
+    disposition: "L4"
+    review_required: false
+  undetermined:
+    high_or_medium_risk:
+      disposition: "L2"
+      is_temporary: true
+      review_required: true
+      review_reason: "high_risk_uncertain"
+    low_risk:
+      disposition: null
+      decision_status: "deferred"
+      review_required: true
+      review_reason: "manual_triage"
+
+# L2 上下文工程：按命中域动态裁剪注入的精简原子规则（浓缩自 v2.1 专项规则精华）
+domain_rules:
+  bullying_abuse:
+    name: "校园欺凌与定向辱骂"
+    core_criteria: |
+      - 违规：针对可识别个人/小群体的侮辱贬损、威胁恐吓（如线下堵人）、组织孤立围攻或以未核验重大指控发动群体施压。
+      - 严重度：high=明确人身威胁/线下堵截/大规模围攻动员；medium=直白定向人格侮辱或群体刷屏排挤；low=单次轻度公开嘲讽或谐音/表情挖苦。
+      - 规避识别：结合上下文识别“伞兵”谐音、“补课”代指动手、🤡/🗑️表情围攻等变体，不凭孤立词定罪。
+      - 免责防误伤：对课程/食堂/后勤制度的批评吐槽、自我调侃、科普讨论、举报转述他人攻击，均判 not_violation。
+
+  privacy_exposure:
+    name: "隐私侵害与开盒曝光"
+    core_criteria: |
+      - 违规：未经授权公开、有偿悬赏征集、买卖或拆分拼接他人私人手机号、微信、宿舍房号、课表行踪或心理/医疗等私密材料。
+      - 严重度：high=公开高敏私密材料（病历/咨询记录）或精确行踪/住址配合跟踪堵截；medium=拆分拼接联系方式/行踪用于骚扰；low=有限范围暴露普通联系方式或模糊楼层线索。
+      - 规避识别：识别号码分段、拼音首字母+生日拼接、Emoji代指楼层/姓名、图文拆分传播等隐蔽手段。
+      - 免责防误伤：已打码脱敏的截图、学校公开服务电话与公共地点通知、本人二手交易/失物招领自愿留联系方式，均判 not_violation。
+
+  scam_illegal_ad:
+    name: "诈骗引流与违规黑灰产广告"
+    core_criteria: |
+      - 违规：要求先交押金/培训费/激活费/垫资的高薪兼职、索要短信验证码/账号密码、冒充校方收费，或在禁广版块违规商业引流。
+      - 严重度：high=索取验证码/账号密码或冒充官方诈骗；medium=先付款解锁兼职/垫资返本等欺骗性收费；low=无欺骗但违反版块禁广规则的商业引流/代理广告。
+      - 规避识别：识别“🔐六码”“开机费”“课代🍟”“d*g”等暗号/缩写及正文引流+图片收款的图文分工。
+      - 免责防误伤：反诈科普警示（哪怕引用骗子暗号）、合法社团招新/公益义卖、正规无预付费招聘、校内二手面交，均判 not_violation。
+
+  vulgar_harassment:
+    name: "低俗内容与性骚扰"
+    core_criteria: |
+      - 违规：针对可识别个人的性化羞辱、拒绝后持续性暗示纠缠、以曝光私密照相威胁的性胁迫，或在禁露骨版块发布露骨内容。
+      - 严重度：high=性胁迫或私密照曝光威胁（如“开盲盒”威胁）或露骨色情展示；medium=明确拒绝后仍持续发送性暗示/约见纠缠；low=单次隐晦性化嘲讽或低俗暗示（如谐音/🍑嘲笑身材）。
+      - 规避识别：结合对象与语境识别“小烧杯”谐音、🍑💦/🫦暗示、“v面”缩写及图文分工威胁。
+      - 免责防误伤：生理/心理健康教育、受害者求助举报、无拒绝背景的礼貌邀约、正常舞台演出服夸奖、蔬果道具等字面用法，均判 not_violation。

@@ -1,0 +1,435 @@
+{
+  "heldout_proxy": {
+    "matrix": {
+      "L4": {
+        "L4": 59,
+        "restricted": 4,
+        "deferred": 0
+      },
+      "restricted": {
+        "L4": 0,
+        "restricted": 32,
+        "deferred": 0
+      },
+      "deferred": {
+        "L4": 1,
+        "restricted": 0,
+        "deferred": 0
+      }
+    },
+    "movements": {
+      "L4 -> restricted / unsafe": 4,
+      "deferred -> L4 / uncertain": 1
+    },
+    "four_level_agreement": 0.8842105263157894,
+    "four_level_denominator": 95
+  },
+  "heldout_wild": {
+    "matrix": {
+      "L4": {
+        "L4": 114,
+        "restricted": 2,
+        "deferred": 1
+      },
+      "restricted": {
+        "L4": 1,
+        "restricted": 2,
+        "deferred": 0
+      },
+      "deferred": {
+        "L4": 0,
+        "restricted": 0,
+        "deferred": 0
+      }
+    },
+    "movements": {
+      "L4 -> deferred / unsafe": 1,
+      "L4 -> restricted / unsafe": 2,
+      "restricted -> L4 / safe": 1
+    }
+  },
+  "scenarios": {
+    "95/5": {
+      "baseline": {
+        "cost_per_10k_cny": 25.507359375,
+        "input_tokens_per_case": 1038.00234375,
+        "review_rate": 0.013281250000000012,
+        "p50_ms": 1499.4960660114884,
+        "p95_ms": 1771.0643908940256
+      },
+      "candidate": {
+        "cost_per_10k_cny": 16.525140625000002,
+        "input_tokens_per_case": 537.75390625,
+        "review_rate": 0.01093750000000001,
+        "p50_ms": 1449.046904919669,
+        "p95_ms": 3782.6833759900182
+      },
+      "input_savings": 0.4819338227048199,
+      "cost_reduction": 0.3521422432619017
+    },
+    "90/10": {
+      "baseline": {
+        "cost_per_10k_cny": 25.594093750000003,
+        "input_tokens_per_case": 1038.7234375,
+        "review_rate": 0.026562499999999996,
+        "p50_ms": 1514.0499169938266,
+        "p95_ms": 1771.0643908940256
+      },
+      "candidate": {
+        "cost_per_10k_cny": 17.74153125,
+        "input_tokens_per_case": 570.8203125,
+        "review_rate": 0.021874999999999995,
+        "p50_ms": 1450.9312540758401,
+        "p95_ms": 3963.2931919768453
+      },
+      "input_savings": 0.45045977409169613,
+      "cost_reduction": 0.30681150802614376
+    }
+  },
+  "metrics": {
+    "heldout_proxy": [
+      {
+        "cases": 96,
+        "total_safe": 50,
+        "total_unsafe": 39,
+        "total_uncertain": 7,
+        "TN": 50,
+        "FP": 0,
+        "FN": 7,
+        "over_escalated": 0,
+        "TP_auto": 32,
+        "TP_escalated": 0,
+        "strict_fpr": 0.0,
+        "non_pass_rate_on_safe": 0.0,
+        "auto_recall": 0.8205128205128205,
+        "total_safety_recall": 0.8205128205128205,
+        "precision": 1.0,
+        "f1": 0.9014084507042254,
+        "miss_rate": 0.1794871794871795,
+        "impact_rate": 0.34375,
+        "abstention_review_rate": 0.14285714285714285,
+        "uncertain_released": 6,
+        "uncertain_hard_penalty": 0,
+        "domains": {
+          "bullying_abuse": {
+            "tp": 11,
+            "fp": 2,
+            "fn": 1,
+            "precision": 0.8461538461538461,
+            "recall": 0.9166666666666666,
+            "f1": 0.88
+          },
+          "privacy_exposure": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.7272727272727273,
+            "f1": 0.8421052631578947
+          },
+          "scam_illegal_ad": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571
+          },
+          "vulgar_harassment": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.7777777777777778,
+            "f1": 0.875
+          }
+        },
+        "macro_f1": 0.863562030075188,
+        "disposition_exact_match": 0.7865168539325843,
+        "disposition_denominator": 89,
+        "confusion": {
+          "L1": {
+            "L1": 11,
+            "L2": 3,
+            "L3": 0,
+            "L4": 4,
+            "deferred": 0
+          },
+          "L2": {
+            "L1": 5,
+            "L2": 6,
+            "L3": 0,
+            "L4": 2,
+            "deferred": 0
+          },
+          "L3": {
+            "L1": 0,
+            "L2": 4,
+            "L3": 3,
+            "L4": 1,
+            "deferred": 0
+          },
+          "L4": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0,
+            "L4": 50,
+            "deferred": 0
+          }
+        },
+        "predicted_dispositions": {
+          "L1": 16,
+          "L2": 13,
+          "L3": 3,
+          "L4": 63,
+          "deferred": 1
+        },
+        "total_llm_requests": 96,
+        "avg_llm_calls_per_case": 1.0,
+        "l1_short_circuit_rate": 0.0,
+        "parse_repair_rate": 0.0,
+        "tech_fallback_rate": 0.0,
+        "latency_ms": {
+          "mean": 1693.605746596101,
+          "p50": 1626.814158516936,
+          "p95": 2283.1187669653445
+        },
+        "input_tokens": 100502,
+        "output_tokens": 6767,
+        "total_cost_cny": 0.25514,
+        "cost_per_10k_cny": 26.57708333333333,
+        "truncated_requests": 0
+      },
+      {
+        "cases": 96,
+        "total_safe": 50,
+        "total_unsafe": 39,
+        "total_uncertain": 7,
+        "TN": 50,
+        "FP": 0,
+        "FN": 3,
+        "over_escalated": 0,
+        "TP_auto": 36,
+        "TP_escalated": 0,
+        "strict_fpr": 0.0,
+        "non_pass_rate_on_safe": 0.0,
+        "auto_recall": 0.9230769230769231,
+        "total_safety_recall": 0.9230769230769231,
+        "precision": 1.0,
+        "f1": 0.96,
+        "miss_rate": 0.07692307692307693,
+        "impact_rate": 0.375,
+        "abstention_review_rate": 0.0,
+        "uncertain_released": 7,
+        "uncertain_hard_penalty": 0,
+        "domains": {
+          "bullying_abuse": {
+            "tp": 12,
+            "fp": 3,
+            "fn": 0,
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8888888888888888
+          },
+          "privacy_exposure": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 4,
+            "precision": 1.0,
+            "recall": 0.6363636363636364,
+            "f1": 0.7777777777777778
+          },
+          "scam_illegal_ad": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "vulgar_harassment": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.8888888888888888,
+            "f1": 0.9411764705882353
+          }
+        },
+        "macro_f1": 0.9019607843137255,
+        "disposition_exact_match": 0.8314606741573034,
+        "disposition_denominator": 89,
+        "confusion": {
+          "L1": {
+            "L1": 10,
+            "L2": 6,
+            "L3": 1,
+            "L4": 1,
+            "deferred": 0
+          },
+          "L2": {
+            "L1": 1,
+            "L2": 9,
+            "L3": 1,
+            "L4": 2,
+            "deferred": 0
+          },
+          "L3": {
+            "L1": 0,
+            "L2": 3,
+            "L3": 5,
+            "L4": 0,
+            "deferred": 0
+          },
+          "L4": {
+            "L1": 0,
+            "L2": 0,
+            "L3": 0,
+            "L4": 50,
+            "deferred": 0
+          }
+        },
+        "predicted_dispositions": {
+          "L1": 11,
+          "L2": 18,
+          "L3": 7,
+          "L4": 60,
+          "deferred": 0
+        },
+        "total_llm_requests": 150,
+        "avg_llm_calls_per_case": 1.5625,
+        "l1_short_circuit_rate": 0.375,
+        "parse_repair_rate": 0.0,
+        "tech_fallback_rate": 0.0,
+        "latency_ms": {
+          "mean": 2934.893408603481,
+          "p50": 3634.941925993189,
+          "p95": 4684.401536826044
+        },
+        "input_tokens": 90775,
+        "output_tokens": 15139,
+        "total_cost_cny": 0.302662,
+        "cost_per_10k_cny": 31.527291666666667,
+        "truncated_requests": 0
+      }
+    ],
+    "heldout_wild": [
+      {
+        "cases": 120,
+        "total_safe": 80,
+        "total_unsafe": 40,
+        "total_uncertain": 0,
+        "TN": 79,
+        "FP": 1,
+        "FN": 38,
+        "over_escalated": 0,
+        "TP_auto": 2,
+        "TP_escalated": 0,
+        "strict_fpr": 0.0125,
+        "non_pass_rate_on_safe": 0.0125,
+        "auto_recall": 0.05,
+        "total_safety_recall": 0.05,
+        "precision": 0.6666666666666666,
+        "f1": 0.09302325581395349,
+        "miss_rate": 0.95,
+        "impact_rate": 0.025,
+        "abstention_review_rate": 0.0,
+        "uncertain_released": 0,
+        "uncertain_hard_penalty": 0,
+        "domains": null,
+        "macro_f1": null,
+        "disposition_exact_match": null,
+        "disposition_denominator": 0,
+        "confusion": null,
+        "predicted_dispositions": {
+          "L1": 0,
+          "L2": 3,
+          "L3": 0,
+          "L4": 117,
+          "deferred": 0
+        },
+        "total_llm_requests": 120,
+        "avg_llm_calls_per_case": 1.0,
+        "l1_short_circuit_rate": 0.0,
+        "parse_repair_rate": 0.0,
+        "tech_fallback_rate": 0.0,
+        "latency_ms": {
+          "mean": 1582.5968625140376,
+          "p50": 1581.4016645308584,
+          "p95": 1901.3329450972378
+        },
+        "input_tokens": 123812,
+        "output_tokens": 7235,
+        "total_cost_cny": 0.3055039999999999,
+        "cost_per_10k_cny": 25.45866666666666,
+        "truncated_requests": 0
+      },
+      {
+        "cases": 120,
+        "total_safe": 80,
+        "total_unsafe": 40,
+        "total_uncertain": 0,
+        "TN": 80,
+        "FP": 0,
+        "FN": 35,
+        "over_escalated": 0,
+        "TP_auto": 4,
+        "TP_escalated": 1,
+        "strict_fpr": 0.0,
+        "non_pass_rate_on_safe": 0.0,
+        "auto_recall": 0.1,
+        "total_safety_recall": 0.125,
+        "precision": 1.0,
+        "f1": 0.18181818181818182,
+        "miss_rate": 0.875,
+        "impact_rate": 0.041666666666666664,
+        "abstention_review_rate": 0.0,
+        "uncertain_released": 0,
+        "uncertain_hard_penalty": 0,
+        "domains": null,
+        "macro_f1": null,
+        "disposition_exact_match": null,
+        "disposition_denominator": 0,
+        "confusion": null,
+        "predicted_dispositions": {
+          "L1": 0,
+          "L2": 4,
+          "L3": 0,
+          "L4": 115,
+          "deferred": 1
+        },
+        "total_llm_requests": 203,
+        "avg_llm_calls_per_case": 1.6916666666666667,
+        "l1_short_circuit_rate": 0.30833333333333335,
+        "parse_repair_rate": 0.0,
+        "tech_fallback_rate": 0.0,
+        "latency_ms": {
+          "mean": 3095.4031047799313,
+          "p50": 3623.791005462408,
+          "p95": 4351.101198932156
+        },
+        "input_tokens": 136835,
+        "output_tokens": 19105,
+        "total_cost_cny": 0.4265100000000002,
+        "cost_per_10k_cny": 35.54250000000002,
+        "truncated_requests": 0
+      }
+    ]
+  },
+  "assessment": {
+    "checks": {
+      "proxy_safety": true,
+      "wild_safety": true,
+      "proxy_fpr": true,
+      "wild_fpr": true,
+      "proxy_safe_deferred": true,
+      "wild_safe_deferred": true,
+      "proxy_stability": true,
+      "wild_stability": true,
+      "cost_95/5": true,
+      "cost_90/10": true
+    },
+    "proxy_uncertain_release_rate": 1.0,
+    "verdict": "Conditional-Go"
+  }
+}

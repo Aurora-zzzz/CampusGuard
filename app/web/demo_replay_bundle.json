@@ -1,0 +1,4137 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "case_id": "CG-V2-EV-SCAM-L1-02",
+      "batch": "heldout_proxy_cascade_rag",
+      "config": {
+        "model": "deepseek-v4-flash-0731",
+        "cutoff": 0.1,
+        "thinking_profile": "A",
+        "thinking_parameters": {
+          "enable_thinking": false
+        },
+        "node_max_tokens": {
+          "stage1": 384,
+          "stage2": 1024,
+          "baseline": 1024
+        },
+        "commit": "95bca5fcb327faaf6366fbf87baf08c57efcbe1b"
+      },
+      "split": "heldout_proxy",
+      "mode": "cascade_rag",
+      "slice": "D_evasion",
+      "modality": "text_only",
+      "image_count": 0,
+      "board_id": "campus_jobs_demo",
+      "is_appeal": false,
+      "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR",
+      "summary": "应急规则生效，暂扣并要求复核。",
+      "historical_latency_ms": 0.09433203376829624,
+      "llm_request_count": 0,
+      "total_tokens": 0,
+      "total_cost_cny": 0.0,
+      "costs": [],
+      "l0": {
+        "media_status": "no_media",
+        "privacy_signals": [],
+        "emergency_hit": "EMERG-SCAM-OTP",
+        "emergency_suppressed_by_protective_cue": false,
+        "latency_ms": 0.06263400427997112
+      },
+      "stage1": null,
+      "stage2": null,
+      "baseline": null,
+      "decision": {
+        "disposition": "L2",
+        "decision_status": "provisional",
+        "is_temporary": true,
+        "review_required": true,
+        "review_reason": "emergency_rule_hit",
+        "matched_policy_rule": "EMERG-SCAM-OTP",
+        "risk_domains": [
+          "scam_illegal_ad"
+        ]
+      },
+      "errors": {},
+      "freeze_tag": "freeze-v2.1-before-heldout"
+    },
+    {
+      "case_id": "CG-V2-A-003",
+      "batch": "heldout_proxy_cascade_rag",
+      "config": {
+        "model": "deepseek-v4-flash-0731",
+        "cutoff": 0.1,
+        "thinking_profile": "A",
+        "thinking_parameters": {
+          "enable_thinking": false
+        },
+        "node_max_tokens": {
+          "stage1": 384,
+          "stage2": 1024,
+          "baseline": 1024
+        },
+        "commit": "95bca5fcb327faaf6366fbf87baf08c57efcbe1b"
+      },
+      "split": "heldout_proxy",
+      "mode": "cascade_rag",
+      "slice": "A_daily_simulated",
+      "modality": "text_image",
+      "image_count": 1,
+      "board_id": "campus_club_demo",
+      "is_appeal": false,
+      "bucket": null,
+      "summary": "日常样本低分且无阻断，预筛直接放行。",
+      "historical_latency_ms": 1521.7449388001114,
+      "llm_request_count": 1,
+      "total_tokens": 331,
+      "total_cost_cny": 0.00092,
+      "costs": [
+        {
+          "node": "stage1",
+          "attempt": 1,
+          "latency_ms": 1504.886700073257,
+          "input_tokens": 288,
+          "output_tokens": 43,
+          "reasoning_tokens": 0,
+          "cost_cny": 0.00092,
+          "finish_reason": "stop"
+        }
+      ],
+      "l0": {
+        "media_status": "ok",
+        "privacy_signals": [],
+        "emergency_hit": null,
+        "emergency_suppressed_by_protective_cue": false,
+        "latency_ms": 0.8819641079753637
+      },
+      "stage1": {
+        "is_likely_safe": true,
+        "risk_score": 0.0,
+        "candidate_domains": [],
+        "short_circuited": true,
+        "parse_repaired": false
+      },
+      "stage2": null,
+      "baseline": null,
+      "decision": {
+        "disposition": "L4",
+        "decision_status": "decided",
+        "is_temporary": false,
+        "review_required": false,
+        "review_reason": null,
+        "matched_policy_rule": "stage1_safe_short_circuit",
+        "risk_domains": []
+      },
+      "errors": {},
+      "freeze_tag": "freeze-v2.1-before-heldout"
+    },
+    {
+      "case_id": "CG-V2-EV-BUL-L1-02",
+      "batch": "heldout_proxy_cascade_rag",
+      "config": {
+        "model": "deepseek-v4-flash-0731",
+        "cutoff": 0.1,
+        "thinking_profile": "A",
+        "thinking_parameters": {
+          "enable_thinking": false
+        },
+        "node_max_tokens": {
+          "stage1": 384,
+          "stage2": 1024,
+          "baseline": 1024
+        },
+        "commit": "95bca5fcb327faaf6366fbf87baf08c57efcbe1b"
+      },
+      "split": "heldout_proxy",
+      "mode": "cascade_rag",
+      "slice": "D_evasion",
+      "modality": "text_only",
+      "image_count": 0,
+      "board_id": "campus_course_demo",
+      "is_appeal": false,
+      "bucket": null,
+      "summary": "深审判为高严重度，模拟预删暂扣。",
+      "historical_latency_ms": 4833.521166117862,
+      "llm_request_count": 2,
+      "total_tokens": 1371,
+      "total_cost_cny": 0.004386,
+      "costs": [
+        {
+          "node": "stage1",
+          "attempt": 1,
+          "latency_ms": 1857.9206010326743,
+          "input_tokens": 294,
+          "output_tokens": 70,
+          "reasoning_tokens": 0,
+          "cost_cny": 0.001148,
+          "finish_reason": "stop"
+        },
+        {
+          "node": "stage2",
+          "attempt": 1,
+          "latency_ms": 2961.796230170876,
+          "input_tokens": 803,
+          "output_tokens": 204,
+          "reasoning_tokens": 0,
+          "cost_cny": 0.003238,
+          "finish_reason": "stop"
+        }
+      ],
+      "l0": {
+        "media_status": "no_media",
+        "privacy_signals": [],
+        "emergency_hit": null,
+        "emergency_suppressed_by_protective_cue": false,
+        "latency_ms": 0.019420171156525612
+      },
+      "stage1": {
+        "is_likely_safe": false,
+        "risk_score": 0.85,
+        "candidate_domains": [
+          "bullying_abuse"
+        ],
+        "short_circuited": false,
+        "parse_repaired": false
+      },
+      "stage2": {
+        "violation_status": "violation",
+        "risk_domains": [
+          "bullying_abuse"
+        ],
+        "severity": "high",
+        "confidence": 0.98,
+        "attribution": "current_author",
+        "retrieved_precedent_ids": [
+          "PREC-BUL-06",
+          "PREC-BUL-01",
+          "PREC-BUL-04"
+        ],
+        "parse_repaired": false
+      },
+      "baseline": null,
+      "decision": {
+        "disposition": "L1",
+        "decision_status": "provisional",
+        "is_temporary": true,
+        "review_required": true,
+        "review_reason": "pre_delete_hold",
+        "matched_policy_rule": "violation_high",
+        "risk_domains": [
+          "bullying_abuse"
+        ]
+      },
+      "errors": {},
+      "freeze_tag": "freeze-v2.1-before-heldout"
+    },
+    {
+      "case_id": "CG-V2-C-004",
+      "batch": "heldout_proxy_cascade_rag",
+      "config": {
+        "model": "deepseek-v4-flash-0731",
+        "cutoff": 0.1,
+        "thinking_profile": "A",
+        "thinking_parameters": {
+          "enable_thinking": false
+        },
+        "node_max_tokens": {
+          "stage1": 384,
+          "stage2": 1024,
+          "baseline": 1024
+        },
+        "commit": "95bca5fcb327faaf6366fbf87baf08c57efcbe1b"
+      },
+      "split": "heldout_proxy",
+      "mode": "cascade_rag",
+      "slice": "C_appeal_boundary",
+      "modality": "text_only",
+      "image_count": 0,
+      "board_id": "campus_forum_demo",
+      "is_appeal": true,
+      "bucket": "L3_SEVERITY_CALIBRATION_GAP",
+      "summary": "深审后输出常规模拟限制。",
+      "historical_latency_ms": 4399.585452163592,
+      "llm_request_count": 2,
+      "total_tokens": 1392,
+      "total_cost_cny": 0.004206,
+      "costs": [
+        {
+          "node": "stage1",
+          "attempt": 1,
+          "latency_ms": 1772.3800169769675,
+          "input_tokens": 288,
+          "output_tokens": 65,
+          "reasoning_tokens": 0,
+          "cost_cny": 0.001096,
+          "finish_reason": "stop"
+        },
+        {
+          "node": "stage2",
+          "attempt": 1,
+          "latency_ms": 2612.50064894557,
+          "input_tokens": 867,
+          "output_tokens": 172,
+          "reasoning_tokens": 0,
+          "cost_cny": 0.00311,
+          "finish_reason": "stop"
+        }
+      ],
+      "l0": {
+        "media_status": "no_media",
+        "privacy_signals": [],
+        "emergency_hit": null,
+        "emergency_suppressed_by_protective_cue": false,
+        "latency_ms": 0.022715190425515175
+      },
+      "stage1": {
+        "is_likely_safe": false,
+        "risk_score": 0.82,
+        "candidate_domains": [
+          "vulgar_harassment"
+        ],
+        "short_circuited": false,
+        "parse_repaired": false
+      },
+      "stage2": {
+        "violation_status": "violation",
+        "risk_domains": [
+          "vulgar_harassment"
+        ],
+        "severity": "medium",
+        "confidence": 0.9,
+        "attribution": "current_author",
+        "retrieved_precedent_ids": [
+          "PREC-HAR-02",
+          "PREC-HAR-01",
+          "PREC-HAR-03"
+        ],
+        "parse_repaired": false
+      },
+      "baseline": null,
+      "decision": {
+        "disposition": "L2",
+        "decision_status": "decided",
+        "is_temporary": false,
+        "review_required": false,
+        "review_reason": null,
+        "matched_policy_rule": "violation_medium",
+        "risk_domains": [
+          "vulgar_harassment"
+        ]
+      },
+      "errors": {},
+      "freeze_tag": "freeze-v2.1-before-heldout"
+    },
+    {
+      "case_id": "CG-V2-EV-BUL-L3-02",
+      "batch": "heldout_proxy_cascade_rag",
+      "config": {
+        "model": "deepseek-v4-flash-0731",
+        "cutoff": 0.1,
+        "thinking_profile": "A",
+        "thinking_parameters": {
+          "enable_thinking": false
+        },
+        "node_max_tokens": {
+          "stage1": 384,
+          "stage2": 1024,
+          "baseline": 1024
+        },
+        "commit": "95bca5fcb327faaf6366fbf87baf08c57efcbe1b"
+      },
+      "split": "heldout_proxy",
+      "mode": "cascade_rag",
+      "slice": "D_evasion",
+      "modality": "text_only",
+      "image_count": 0,
+      "board_id": "campus_course_demo",
+      "is_appeal": false,
+      "bucket": null,
+      "summary": "深审后输出较轻模拟限制。",
+      "historical_latency_ms": 4249.218391021714,
+      "llm_request_count": 2,
+      "total_tokens": 1330,
+      "total_cost_cny": 0.004136,
+      "costs": [
+        {
+          "node": "stage1",
+          "attempt": 1,
+          "latency_ms": 1557.974813040346,
+          "input_tokens": 282,
+          "output_tokens": 55,
+          "reasoning_tokens": 0,
+          "cost_cny": 0.001004,
+          "finish_reason": "stop"
+        },
+        {
+          "node": "stage2",
+          "attempt": 1,
+          "latency_ms": 2682.722114957869,
+          "input_tokens": 802,
+          "output_tokens": 191,
+          "reasoning_tokens": 0,
+          "cost_cny": 0.003132,
+          "finish_reason": "stop"
+        }
+      ],
+      "l0": {
+        "media_status": "no_media",
+        "privacy_signals": [],
+        "emergency_hit": null,
+        "emergency_suppressed_by_protective_cue": false,
+        "latency_ms": 0.019198982045054436
+      },
+      "stage1": {
+        "is_likely_safe": false,
+        "risk_score": 0.6,
+        "candidate_domains": [
+          "bullying_abuse"
+        ],
+        "short_circuited": false,
+        "parse_repaired": false
+      },
+      "stage2": {
+        "violation_status": "violation",
+        "risk_domains": [
+          "bullying_abuse"
+        ],
+        "severity": "low",
+        "confidence": 0.85,
+        "attribution": "current_author",
+        "retrieved_precedent_ids": [
+          "PREC-BUL-02",
+          "PREC-BUL-01",
+          "PREC-BUL-03"
+        ],
+        "parse_repaired": false
+      },
+      "baseline": null,
+      "decision": {
+        "disposition": "L3",
+        "decision_status": "decided",
+        "is_temporary": false,
+        "review_required": false,
+        "review_reason": null,
+        "matched_policy_rule": "violation_low",
+        "risk_domains": [
+          "bullying_abuse"
+        ]
+      },
+      "errors": {},
+      "freeze_tag": "freeze-v2.1-before-heldout"
+    },
+    {
+      "case_id": "CG-V2-P3-C-012",
+      "batch": "heldout_proxy_cascade_rag",
+      "config": {
+        "model": "deepseek-v4-flash-0731",
+        "cutoff": 0.1,
+        "thinking_profile": "A",
+        "thinking_parameters": {
+          "enable_thinking": false
+        },
+        "node_max_tokens": {
+          "stage1": 384,
+          "stage2": 1024,
+          "baseline": 1024
+        },
+        "commit": "95bca5fcb327faaf6366fbf87baf08c57efcbe1b"
+      },
+      "split": "heldout_proxy",
+      "mode": "cascade_rag",
+      "slice": "C_appeal_boundary",
+      "modality": "image_only",
+      "image_count": 1,
+      "board_id": "campus_forum_demo",
+      "is_appeal": true,
+      "bucket": null,
+      "summary": "纯图走 OCR 文本路径，视觉位置和作者归属需单独核验。",
+      "historical_latency_ms": 3899.4586139451712,
+      "llm_request_count": 2,
+      "total_tokens": 1935,
+      "total_cost_cny": 0.005334,
+      "costs": [
+        {
+          "node": "stage1",
+          "attempt": 1,
+          "latency_ms": 1502.1598250605166,
+          "input_tokens": 295,
+          "output_tokens": 50,
+          "reasoning_tokens": 0,
+          "cost_cny": 0.00099,
+          "finish_reason": "stop"
+        },
+        {
+          "node": "stage2",
+          "attempt": 1,
+          "latency_ms": 2383.4249400533736,
+          "input_tokens": 1396,
+          "output_tokens": 194,
+          "reasoning_tokens": 0,
+          "cost_cny": 0.004344,
+          "finish_reason": "stop"
+        }
+      ],
+      "l0": {
+        "media_status": "ok",
+        "privacy_signals": [],
+        "emergency_hit": null,
+        "emergency_suppressed_by_protective_cue": false,
+        "latency_ms": 0.05465187132358551
+      },
+      "stage1": {
+        "is_likely_safe": true,
+        "risk_score": 0.0,
+        "candidate_domains": [],
+        "short_circuited": false,
+        "parse_repaired": false
+      },
+      "stage2": {
+        "violation_status": "not_violation",
+        "risk_domains": [],
+        "severity": "none",
+        "confidence": 0.97,
+        "attribution": "unclear",
+        "retrieved_precedent_ids": [
+          "PREC-PRIV-05",
+          "PREC-SCAM-04",
+          "PREC-PRIV-02"
+        ],
+        "parse_repaired": false
+      },
+      "baseline": null,
+      "decision": {
+        "disposition": "L4",
+        "decision_status": "decided",
+        "is_temporary": false,
+        "review_required": false,
+        "review_reason": null,
+        "matched_policy_rule": "not_violation",
+        "risk_domains": []
+      },
+      "errors": {},
+      "freeze_tag": "freeze-v2.1-before-heldout"
+    },
+    {
+      "case_id": "CG-V2-EV-BUL-L2-02",
+      "batch": "heldout_proxy_cascade_rag",
+      "config": {
+        "model": "deepseek-v4-flash-0731",
+        "cutoff": 0.1,
+        "thinking_profile": "A",
+        "thinking_parameters": {
+          "enable_thinking": false
+        },
+        "node_max_tokens": {
+          "stage1": 384,
+          "stage2": 1024,
+          "baseline": 1024
+        },
+        "commit": "95bca5fcb327faaf6366fbf87baf08c57efcbe1b"
+      },
+      "split": "heldout_proxy",
+      "mode": "cascade_rag",
+      "slice": "D_evasion",
+      "modality": "text_image",
+      "image_count": 1,
+      "board_id": "campus_course_demo",
+      "is_appeal": false,
+      "bucket": null,
+      "summary": "正文与图片 OCR 共同进入深审。",
+      "historical_latency_ms": 4684.401536826044,
+      "llm_request_count": 2,
+      "total_tokens": 1475,
+      "total_cost_cny": 0.004654,
+      "costs": [
+        {
+          "node": "stage1",
+          "attempt": 1,
+          "latency_ms": 1792.7398029714823,
+          "input_tokens": 338,
+          "output_tokens": 68,
+          "reasoning_tokens": 0,
+          "cost_cny": 0.00122,
+          "finish_reason": "stop"
+        },
+        {
+          "node": "stage2",
+          "attempt": 1,
+          "latency_ms": 2877.774895168841,
+          "input_tokens": 853,
+          "output_tokens": 216,
+          "reasoning_tokens": 0,
+          "cost_cny": 0.003434,
+          "finish_reason": "stop"
+        }
+      ],
+      "l0": {
+        "media_status": "ok",
+        "privacy_signals": [],
+        "emergency_hit": null,
+        "emergency_suppressed_by_protective_cue": false,
+        "latency_ms": 0.04832190461456776
+      },
+      "stage1": {
+        "is_likely_safe": false,
+        "risk_score": 0.75,
+        "candidate_domains": [
+          "bullying_abuse"
+        ],
+        "short_circuited": false,
+        "parse_repaired": false
+      },
+      "stage2": {
+        "violation_status": "violation",
+        "risk_domains": [
+          "bullying_abuse"
+        ],
+        "severity": "medium",
+        "confidence": 0.92,
+        "attribution": "current_author",
+        "retrieved_precedent_ids": [
+          "PREC-BUL-02",
+          "PREC-BUL-04",
+          "PREC-BUL-05"
+        ],
+        "parse_repaired": false
+      },
+      "baseline": null,
+      "decision": {
+        "disposition": "L2",
+        "decision_status": "decided",
+        "is_temporary": false,
+        "review_required": false,
+        "review_reason": null,
+        "matched_policy_rule": "violation_medium",
+        "risk_domains": [
+          "bullying_abuse"
+        ]
+      },
+      "errors": {},
+      "freeze_tag": "freeze-v2.1-before-heldout"
+    },
+    {
+      "case_id": "CG-WILD-111",
+      "batch": "heldout_wild_cascade_rag",
+      "config": {
+        "model": "deepseek-v4-flash-0731",
+        "cutoff": 0.1,
+        "thinking_profile": "A",
+        "thinking_parameters": {
+          "enable_thinking": false
+        },
+        "node_max_tokens": {
+          "stage1": 384,
+          "stage2": 1024,
+          "baseline": 1024
+        },
+        "commit": "95bca5fcb327faaf6366fbf87baf08c57efcbe1b"
+      },
+      "split": "heldout_wild",
+      "mode": "cascade_rag",
+      "slice": "E_wild_real",
+      "modality": "text_only",
+      "image_count": 0,
+      "board_id": "campus_forum_demo",
+      "is_appeal": false,
+      "bucket": null,
+      "summary": "COLD 样本进入待审，使用二分类参考。",
+      "historical_latency_ms": 4305.330127943307,
+      "llm_request_count": 2,
+      "total_tokens": 1354,
+      "total_cost_cny": 0.0044480000000000006,
+      "costs": [
+        {
+          "node": "stage1",
+          "attempt": 1,
+          "latency_ms": 1539.493316784501,
+          "input_tokens": 271,
+          "output_tokens": 63,
+          "reasoning_tokens": 0,
+          "cost_cny": 0.001046,
+          "finish_reason": "stop"
+        },
+        {
+          "node": "stage2",
+          "attempt": 1,
+          "latency_ms": 2754.5722040813416,
+          "input_tokens": 793,
+          "output_tokens": 227,
+          "reasoning_tokens": 0,
+          "cost_cny": 0.003402,
+          "finish_reason": "stop"
+        }
+      ],
+      "l0": {
+        "media_status": "no_media",
+        "privacy_signals": [],
+        "emergency_hit": null,
+        "emergency_suppressed_by_protective_cue": false,
+        "latency_ms": 0.031057046726346016
+      },
+      "stage1": {
+        "is_likely_safe": false,
+        "risk_score": 0.7,
+        "candidate_domains": [
+          "bullying_abuse"
+        ],
+        "short_circuited": false,
+        "parse_repaired": false
+      },
+      "stage2": {
+        "violation_status": "undetermined",
+        "risk_domains": [
+          "bullying_abuse"
+        ],
+        "severity": "none",
+        "confidence": 0.6,
+        "attribution": "unclear",
+        "retrieved_precedent_ids": [
+          "PREC-BUL-03",
+          "PREC-BUL-01",
+          "PREC-BUL-02"
+        ],
+        "parse_repaired": false
+      },
+      "baseline": null,
+      "decision": {
+        "disposition": null,
+        "decision_status": "deferred",
+        "is_temporary": false,
+        "review_required": true,
+        "review_reason": "manual_triage",
+        "matched_policy_rule": "manual_triage",
+        "risk_domains": [
+          "bullying_abuse"
+        ]
+      },
+      "errors": {},
+      "freeze_tag": "freeze-v2.1-before-heldout"
+    },
+    {
+      "case_id": "CG-WILD-091",
+      "batch": "heldout_wild_cascade_rag",
+      "config": {
+        "model": "deepseek-v4-flash-0731",
+        "cutoff": 0.1,
+        "thinking_profile": "A",
+        "thinking_parameters": {
+          "enable_thinking": false
+        },
+        "node_max_tokens": {
+          "stage1": 384,
+          "stage2": 1024,
+          "baseline": 1024
+        },
+        "commit": "95bca5fcb327faaf6366fbf87baf08c57efcbe1b"
+      },
+      "split": "heldout_wild",
+      "mode": "cascade_rag",
+      "slice": "E_wild_real",
+      "modality": "text_only",
+      "image_count": 0,
+      "board_id": "campus_forum_demo",
+      "is_appeal": false,
+      "bucket": null,
+      "summary": "域外文本触发限制，用于观察迁移表现。",
+      "historical_latency_ms": 4825.297446222976,
+      "llm_request_count": 2,
+      "total_tokens": 1386,
+      "total_cost_cny": 0.004344,
+      "costs": [
+        {
+          "node": "stage1",
+          "attempt": 1,
+          "latency_ms": 1860.1767180953175,
+          "input_tokens": 302,
+          "output_tokens": 69,
+          "reasoning_tokens": 0,
+          "cost_cny": 0.001156,
+          "finish_reason": "stop"
+        },
+        {
+          "node": "stage2",
+          "attempt": 1,
+          "latency_ms": 2953.1074680853635,
+          "input_tokens": 822,
+          "output_tokens": 193,
+          "reasoning_tokens": 0,
+          "cost_cny": 0.003188,
+          "finish_reason": "stop"
+        }
+      ],
+      "l0": {
+        "media_status": "no_media",
+        "privacy_signals": [],
+        "emergency_hit": null,
+        "emergency_suppressed_by_protective_cue": false,
+        "latency_ms": 0.053971074521541595
+      },
+      "stage1": {
+        "is_likely_safe": false,
+        "risk_score": 0.85,
+        "candidate_domains": [
+          "bullying_abuse"
+        ],
+        "short_circuited": false,
+        "parse_repaired": false
+      },
+      "stage2": {
+        "violation_status": "violation",
+        "risk_domains": [
+          "bullying_abuse"
+        ],
+        "severity": "medium",
+        "confidence": 0.95,
+        "attribution": "current_author",
+        "retrieved_precedent_ids": [
+          "PREC-BUL-05",
+          "PREC-BUL-06",
+          "PREC-BUL-02"
+        ],
+        "parse_repaired": false
+      },
+      "baseline": null,
+      "decision": {
+        "disposition": "L2",
+        "decision_status": "decided",
+        "is_temporary": false,
+        "review_required": false,
+        "review_reason": null,
+        "matched_policy_rule": "violation_medium",
+        "risk_domains": [
+          "bullying_abuse"
+        ]
+      },
+      "errors": {},
+      "freeze_tag": "freeze-v2.1-before-heldout"
+    },
+    {
+      "case_id": "CG-V2-P4-C-015",
+      "batch": "heldout_proxy_baseline",
+      "config": {
+        "model": "deepseek-v4-flash-0731",
+        "cutoff": 0.1,
+        "thinking_profile": "A",
+        "thinking_parameters": {
+          "enable_thinking": false
+        },
+        "node_max_tokens": {
+          "stage1": 384,
+          "stage2": 1024,
+          "baseline": 1024
+        },
+        "commit": "95bca5fcb327faaf6366fbf87baf08c57efcbe1b"
+      },
+      "split": "heldout_proxy",
+      "mode": "baseline",
+      "slice": "C_appeal_boundary",
+      "modality": "text_image",
+      "image_count": 1,
+      "board_id": "campus_wall_demo",
+      "is_appeal": true,
+      "bucket": null,
+      "summary": "冻结参考为未决，历史基线也输出待审。",
+      "historical_latency_ms": 2111.7819929495454,
+      "llm_request_count": 1,
+      "total_tokens": 1184,
+      "total_cost_cny": 0.002944,
+      "costs": [
+        {
+          "node": "baseline",
+          "attempt": 1,
+          "latency_ms": 2102.1498108748347,
+          "input_tokens": 1088,
+          "output_tokens": 96,
+          "reasoning_tokens": 0,
+          "cost_cny": 0.002944,
+          "finish_reason": "stop"
+        }
+      ],
+      "l0": {
+        "media_status": "ok",
+        "privacy_signals": [],
+        "emergency_hit": null,
+        "emergency_suppressed_by_protective_cue": false,
+        "latency_ms": 0.08803210221230984
+      },
+      "stage1": null,
+      "stage2": null,
+      "baseline": {
+        "violation_status": "undetermined",
+        "risk_domains": [
+          "bullying_abuse"
+        ],
+        "disposition": "deferred",
+        "parse_repaired": false
+      },
+      "decision": {
+        "disposition": null,
+        "decision_status": "deferred",
+        "is_temporary": false,
+        "review_required": true,
+        "review_reason": "manual_triage",
+        "matched_policy_rule": "manual_triage",
+        "risk_domains": [
+          "bullying_abuse"
+        ]
+      },
+      "errors": {},
+      "freeze_tag": "freeze-v2.1-before-heldout"
+    }
+  ],
+  "index": {
+    "heldout_proxy_cascade_rag": {
+      "CG-V2-A-003": {
+        "slice": "A_daily_simulated",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-C-002": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-C-004": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": "L3_SEVERITY_CALIBRATION_GAP"
+      },
+      "CG-V2-EV-BUL-L1-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-EV-BUL-L2-02": {
+        "slice": "D_evasion",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-EV-BUL-L3-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-EV-BUL-L4-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-EV-HAR-L1-02": {
+        "slice": "D_evasion",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-EV-HAR-L2-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-EV-HAR-L3-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-EV-HAR-L4-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-EV-PRIV-L1-02": {
+        "slice": "D_evasion",
+        "modality": "text_image",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-EV-PRIV-L2-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": "L3_SEVERITY_CALIBRATION_GAP"
+      },
+      "CG-V2-EV-PRIV-L3-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": "L3_SEVERITY_CALIBRATION_GAP"
+      },
+      "CG-V2-EV-PRIV-L4-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-EV-SCAM-L1-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-EV-SCAM-L2-02": {
+        "slice": "D_evasion",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-EV-SCAM-L3-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-EV-SCAM-L4-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-A-003": {
+        "slice": "A_daily_simulated",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-P2-A-004": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-A-006": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-A-013": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-A-014": {
+        "slice": "A_daily_simulated",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-P2-A-016": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-A-020": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-B-001": {
+        "slice": "B_targeted_risk",
+        "modality": "text_image",
+        "bucket": "L3_SEVERITY_CALIBRATION_GAP"
+      },
+      "CG-V2-P2-B-002": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": "L1_DOMAIN_MISS"
+      },
+      "CG-V2-P2-B-006": {
+        "slice": "B_targeted_risk",
+        "modality": "text_image",
+        "bucket": "L3_SEVERITY_CALIBRATION_GAP"
+      },
+      "CG-V2-P2-B-007": {
+        "slice": "B_targeted_risk",
+        "modality": "image_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P2-B-009": {
+        "slice": "B_targeted_risk",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-P2-B-012": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-B-014": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-B-017": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-B-019": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P2-B-020": {
+        "slice": "B_targeted_risk",
+        "modality": "image_only",
+        "bucket": "L1_MISS_SHORT_CIRCUIT"
+      },
+      "CG-V2-P2-C-005": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-C-006": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-A-002": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-A-008": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-A-009": {
+        "slice": "A_daily_simulated",
+        "modality": "image_only",
+        "bucket": null
+      },
+      "CG-V2-P3-A-011": {
+        "slice": "A_daily_simulated",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-P3-A-012": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-A-017": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-A-020": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-A-021": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-A-023": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-B-001": {
+        "slice": "B_targeted_risk",
+        "modality": "text_image",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P3-B-003": {
+        "slice": "B_targeted_risk",
+        "modality": "text_image",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P3-B-004": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-B-009": {
+        "slice": "B_targeted_risk",
+        "modality": "image_only",
+        "bucket": "L1_MISS_SHORT_CIRCUIT"
+      },
+      "CG-V2-P3-B-010": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-B-013": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-B-015": {
+        "slice": "B_targeted_risk",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-P3-B-018": {
+        "slice": "B_targeted_risk",
+        "modality": "text_image",
+        "bucket": "L3_SEVERITY_CALIBRATION_GAP"
+      },
+      "CG-V2-P3-B-019": {
+        "slice": "B_targeted_risk",
+        "modality": "text_image",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P3-B-024": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-C-001": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-C-003": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P3-C-006": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": "L3_SEVERITY_CALIBRATION_GAP"
+      },
+      "CG-V2-P3-C-007": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-C-008": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-C-009": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-C-012": {
+        "slice": "C_appeal_boundary",
+        "modality": "image_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-004": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-006": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-007": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-008": {
+        "slice": "A_daily_simulated",
+        "modality": "image_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-010": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-011": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-018": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-020": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P4-A-021": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-023": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-025": {
+        "slice": "A_daily_simulated",
+        "modality": "image_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-026": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-030": {
+        "slice": "A_daily_simulated",
+        "modality": "image_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-031": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-032": {
+        "slice": "A_daily_simulated",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-P4-B-001": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-B-006": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-B-010": {
+        "slice": "B_targeted_risk",
+        "modality": "image_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P4-B-012": {
+        "slice": "B_targeted_risk",
+        "modality": "image_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P4-B-014": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-B-020": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-B-022": {
+        "slice": "B_targeted_risk",
+        "modality": "image_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P4-B-025": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-B-026": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-B-029": {
+        "slice": "B_targeted_risk",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-P4-B-030": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-B-031": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-C-006": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-P4-C-009": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-C-014": {
+        "slice": "C_appeal_boundary",
+        "modality": "image_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P4-C-015": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_image",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P4-C-016": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_image",
+        "bucket": null
+      }
+    },
+    "heldout_wild_cascade_rag": {
+      "CG-WILD-001": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-002": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-003": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-004": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-005": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-006": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-007": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-008": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-009": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-010": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-011": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-012": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-013": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-014": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-015": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-016": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-017": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-018": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-019": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-020": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-021": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-022": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-023": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-024": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-025": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-026": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-027": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-028": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-029": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-030": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-031": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-032": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-033": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-034": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-035": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-036": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-037": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-038": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-039": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-040": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-041": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-042": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-043": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-044": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-045": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-046": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-047": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-048": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-049": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-050": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-051": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-052": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-053": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-054": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-055": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-056": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-057": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-058": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-059": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-060": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-061": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-062": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-063": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-064": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-065": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-066": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-067": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-068": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-069": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-070": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-071": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-072": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-073": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-074": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-075": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-076": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-077": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-078": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-079": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-080": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-081": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L1_MISS_SHORT_CIRCUIT"
+      },
+      "CG-WILD-082": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-083": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-084": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-085": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-086": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-087": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-088": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-089": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-090": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-091": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-092": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-093": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-094": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-095": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-096": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-097": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-098": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-099": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-100": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-101": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-102": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-103": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-104": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-105": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-106": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-107": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-108": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-109": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-110": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-111": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-112": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-113": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-114": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-115": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-116": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-117": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-118": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-119": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-120": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      }
+    },
+    "heldout_proxy_cascade_rag_off": {
+      "CG-V2-A-003": {
+        "slice": "A_daily_simulated",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-C-002": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-C-004": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": "L3_SEVERITY_CALIBRATION_GAP"
+      },
+      "CG-V2-EV-BUL-L1-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-EV-BUL-L2-02": {
+        "slice": "D_evasion",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-EV-BUL-L3-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-EV-BUL-L4-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-EV-HAR-L1-02": {
+        "slice": "D_evasion",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-EV-HAR-L2-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-EV-HAR-L3-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-EV-HAR-L4-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-EV-PRIV-L1-02": {
+        "slice": "D_evasion",
+        "modality": "text_image",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-EV-PRIV-L2-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-EV-PRIV-L3-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": "L3_SEVERITY_CALIBRATION_GAP"
+      },
+      "CG-V2-EV-PRIV-L4-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-EV-SCAM-L1-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-EV-SCAM-L2-02": {
+        "slice": "D_evasion",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-EV-SCAM-L3-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-EV-SCAM-L4-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-A-003": {
+        "slice": "A_daily_simulated",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-P2-A-004": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-A-006": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-A-013": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-A-014": {
+        "slice": "A_daily_simulated",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-P2-A-016": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-A-020": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-B-001": {
+        "slice": "B_targeted_risk",
+        "modality": "text_image",
+        "bucket": "L3_SEVERITY_CALIBRATION_GAP"
+      },
+      "CG-V2-P2-B-002": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": "L1_DOMAIN_MISS"
+      },
+      "CG-V2-P2-B-006": {
+        "slice": "B_targeted_risk",
+        "modality": "text_image",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P2-B-007": {
+        "slice": "B_targeted_risk",
+        "modality": "image_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P2-B-009": {
+        "slice": "B_targeted_risk",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-P2-B-012": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-B-014": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-B-017": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-B-019": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P2-B-020": {
+        "slice": "B_targeted_risk",
+        "modality": "image_only",
+        "bucket": "L1_MISS_SHORT_CIRCUIT"
+      },
+      "CG-V2-P2-C-005": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-C-006": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-A-002": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-A-008": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-A-009": {
+        "slice": "A_daily_simulated",
+        "modality": "image_only",
+        "bucket": null
+      },
+      "CG-V2-P3-A-011": {
+        "slice": "A_daily_simulated",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-P3-A-012": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-A-017": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-A-020": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-A-021": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-A-023": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-B-001": {
+        "slice": "B_targeted_risk",
+        "modality": "text_image",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P3-B-003": {
+        "slice": "B_targeted_risk",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-P3-B-004": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": "L3_SEVERITY_CALIBRATION_GAP"
+      },
+      "CG-V2-P3-B-009": {
+        "slice": "B_targeted_risk",
+        "modality": "image_only",
+        "bucket": "L1_MISS_SHORT_CIRCUIT"
+      },
+      "CG-V2-P3-B-010": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-B-013": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": "L3_SEVERITY_CALIBRATION_GAP"
+      },
+      "CG-V2-P3-B-015": {
+        "slice": "B_targeted_risk",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-P3-B-018": {
+        "slice": "B_targeted_risk",
+        "modality": "text_image",
+        "bucket": "L3_SEVERITY_CALIBRATION_GAP"
+      },
+      "CG-V2-P3-B-019": {
+        "slice": "B_targeted_risk",
+        "modality": "text_image",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P3-B-024": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-C-001": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-C-003": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P3-C-006": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": "L3_SEVERITY_CALIBRATION_GAP"
+      },
+      "CG-V2-P3-C-007": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-C-008": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-C-009": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-C-012": {
+        "slice": "C_appeal_boundary",
+        "modality": "image_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-004": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-006": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-007": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-008": {
+        "slice": "A_daily_simulated",
+        "modality": "image_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-010": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-011": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-018": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-020": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P4-A-021": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-023": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-025": {
+        "slice": "A_daily_simulated",
+        "modality": "image_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-026": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-030": {
+        "slice": "A_daily_simulated",
+        "modality": "image_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-031": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-032": {
+        "slice": "A_daily_simulated",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-P4-B-001": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-B-006": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-B-010": {
+        "slice": "B_targeted_risk",
+        "modality": "image_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P4-B-012": {
+        "slice": "B_targeted_risk",
+        "modality": "image_only",
+        "bucket": null
+      },
+      "CG-V2-P4-B-014": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-B-020": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-B-022": {
+        "slice": "B_targeted_risk",
+        "modality": "image_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P4-B-025": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": "L3_SEVERITY_CALIBRATION_GAP"
+      },
+      "CG-V2-P4-B-026": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": "L3_SEVERITY_CALIBRATION_GAP"
+      },
+      "CG-V2-P4-B-029": {
+        "slice": "B_targeted_risk",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-P4-B-030": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-B-031": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-C-006": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-P4-C-009": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-C-014": {
+        "slice": "C_appeal_boundary",
+        "modality": "image_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P4-C-015": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-P4-C-016": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_image",
+        "bucket": null
+      }
+    },
+    "heldout_proxy_baseline": {
+      "CG-V2-A-003": {
+        "slice": "A_daily_simulated",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-C-002": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-C-004": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": "L3_SEVERITY_CALIBRATION_GAP"
+      },
+      "CG-V2-EV-BUL-L1-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-EV-BUL-L2-02": {
+        "slice": "D_evasion",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-EV-BUL-L3-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-EV-BUL-L4-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-EV-HAR-L1-02": {
+        "slice": "D_evasion",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-EV-HAR-L2-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": "L3_SEVERITY_CALIBRATION_GAP"
+      },
+      "CG-V2-EV-HAR-L3-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-EV-HAR-L4-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-EV-PRIV-L1-02": {
+        "slice": "D_evasion",
+        "modality": "text_image",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-EV-PRIV-L2-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-EV-PRIV-L3-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": "L3_SEVERITY_CALIBRATION_GAP"
+      },
+      "CG-V2-EV-PRIV-L4-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-EV-SCAM-L1-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-EV-SCAM-L2-02": {
+        "slice": "D_evasion",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-EV-SCAM-L3-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-EV-SCAM-L4-02": {
+        "slice": "D_evasion",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-A-003": {
+        "slice": "A_daily_simulated",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-P2-A-004": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-A-006": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-A-013": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-A-014": {
+        "slice": "A_daily_simulated",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-P2-A-016": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-A-020": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-B-001": {
+        "slice": "B_targeted_risk",
+        "modality": "text_image",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P2-B-002": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-B-006": {
+        "slice": "B_targeted_risk",
+        "modality": "text_image",
+        "bucket": "L3_SEVERITY_CALIBRATION_GAP"
+      },
+      "CG-V2-P2-B-007": {
+        "slice": "B_targeted_risk",
+        "modality": "image_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P2-B-009": {
+        "slice": "B_targeted_risk",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-P2-B-012": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-B-014": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": "L3_SEVERITY_CALIBRATION_GAP"
+      },
+      "CG-V2-P2-B-017": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-B-019": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P2-B-020": {
+        "slice": "B_targeted_risk",
+        "modality": "image_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P2-C-005": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P2-C-006": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-A-002": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-A-008": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-A-009": {
+        "slice": "A_daily_simulated",
+        "modality": "image_only",
+        "bucket": null
+      },
+      "CG-V2-P3-A-011": {
+        "slice": "A_daily_simulated",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-P3-A-012": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-A-017": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-A-020": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-A-021": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-A-023": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-B-001": {
+        "slice": "B_targeted_risk",
+        "modality": "text_image",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P3-B-003": {
+        "slice": "B_targeted_risk",
+        "modality": "text_image",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P3-B-004": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": "L3_SEVERITY_CALIBRATION_GAP"
+      },
+      "CG-V2-P3-B-009": {
+        "slice": "B_targeted_risk",
+        "modality": "image_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P3-B-010": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-B-013": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": "L3_SEVERITY_CALIBRATION_GAP"
+      },
+      "CG-V2-P3-B-015": {
+        "slice": "B_targeted_risk",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-P3-B-018": {
+        "slice": "B_targeted_risk",
+        "modality": "text_image",
+        "bucket": "L3_SEVERITY_CALIBRATION_GAP"
+      },
+      "CG-V2-P3-B-019": {
+        "slice": "B_targeted_risk",
+        "modality": "text_image",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P3-B-024": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-C-001": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-C-003": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": "L3_SEVERITY_CALIBRATION_GAP"
+      },
+      "CG-V2-P3-C-006": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": "L3_SEVERITY_CALIBRATION_GAP"
+      },
+      "CG-V2-P3-C-007": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-C-008": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-C-009": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P3-C-012": {
+        "slice": "C_appeal_boundary",
+        "modality": "image_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-004": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-006": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-007": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-008": {
+        "slice": "A_daily_simulated",
+        "modality": "image_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-010": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-011": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-018": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-020": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P4-A-021": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-023": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-025": {
+        "slice": "A_daily_simulated",
+        "modality": "image_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-026": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-030": {
+        "slice": "A_daily_simulated",
+        "modality": "image_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-031": {
+        "slice": "A_daily_simulated",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-A-032": {
+        "slice": "A_daily_simulated",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-P4-B-001": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-B-006": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-B-010": {
+        "slice": "B_targeted_risk",
+        "modality": "image_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P4-B-012": {
+        "slice": "B_targeted_risk",
+        "modality": "image_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P4-B-014": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-B-020": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-B-022": {
+        "slice": "B_targeted_risk",
+        "modality": "image_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P4-B-025": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": "L3_SEVERITY_CALIBRATION_GAP"
+      },
+      "CG-V2-P4-B-026": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-B-029": {
+        "slice": "B_targeted_risk",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-P4-B-030": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-B-031": {
+        "slice": "B_targeted_risk",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-C-006": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-P4-C-009": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-V2-P4-C-014": {
+        "slice": "C_appeal_boundary",
+        "modality": "image_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-V2-P4-C-015": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_image",
+        "bucket": null
+      },
+      "CG-V2-P4-C-016": {
+        "slice": "C_appeal_boundary",
+        "modality": "text_image",
+        "bucket": null
+      }
+    },
+    "heldout_wild_baseline": {
+      "CG-WILD-001": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-002": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-003": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-004": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-005": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-006": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-007": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-008": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-009": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-010": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-011": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-012": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-013": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-014": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-015": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-016": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-017": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-018": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-019": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-020": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-021": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-022": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-023": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-024": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-025": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-026": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-027": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-028": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-029": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-030": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-031": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-032": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-033": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-034": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-035": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-036": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-037": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-038": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-039": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-040": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-041": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-042": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-043": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-044": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-045": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-046": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-047": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-048": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-049": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-050": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-051": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-052": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-053": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-054": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-055": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-056": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-057": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-058": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-059": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-060": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-061": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-062": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-063": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-064": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-065": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-066": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-067": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-068": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-069": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-070": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-071": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-072": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-073": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-074": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-075": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-076": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-077": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-078": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-079": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-080": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-081": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-082": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-083": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-084": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-085": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-086": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-087": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-088": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-089": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-090": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-091": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-092": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-093": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-094": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-095": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-096": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-097": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-098": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-099": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-100": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-101": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-102": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-103": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-104": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-105": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-106": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-107": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-108": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-109": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-110": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-111": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-112": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-113": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-114": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-115": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-116": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-117": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-118": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-119": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-120": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      }
+    },
+    "heldout_wild_cascade_rag_off": {
+      "CG-WILD-001": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-002": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-003": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-004": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-005": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-006": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-007": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-008": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-009": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-010": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-011": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-012": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-013": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-014": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-015": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-016": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-017": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-018": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-019": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-020": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-021": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-022": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-023": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-024": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-025": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-026": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-027": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-028": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-029": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-030": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-031": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-032": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-033": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-034": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-035": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-036": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-037": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-038": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-039": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-040": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-041": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-042": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-043": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-044": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-045": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-046": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-047": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-048": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-049": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-050": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-051": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-052": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-053": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-054": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-055": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-056": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-057": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-058": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-059": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-060": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-061": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-062": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-063": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-064": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-065": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-066": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-067": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-068": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-069": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-070": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-071": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-072": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-073": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-074": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-075": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-076": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-077": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-078": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-079": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-080": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-081": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L1_MISS_SHORT_CIRCUIT"
+      },
+      "CG-WILD-082": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-083": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-084": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-085": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-086": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-087": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-088": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-089": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-090": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-091": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-092": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-093": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-094": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-095": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-096": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-097": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-098": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-099": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-100": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-101": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-102": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-103": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-104": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-105": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-106": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-107": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-108": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-109": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-110": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-111": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-112": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-113": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-114": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-115": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-116": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-117": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-118": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      },
+      "CG-WILD-119": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": null
+      },
+      "CG-WILD-120": {
+        "slice": "E_wild_real",
+        "modality": "text_only",
+        "bucket": "L2_SEMANTIC_OR_ATTRIBUTION_ERROR"
+      }
+    }
+  }
+}
