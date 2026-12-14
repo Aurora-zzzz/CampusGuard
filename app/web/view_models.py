@@ -12,11 +12,15 @@ REPORTS = {
     "COLD 盲测集": "stage4_heldout_wild_ablation.md",
     "阈值扫描": "stage3_dev_threshold_sweep_v2.md",
     "离线放量评审": "stage4_shadow_launch_readiness.md",
+    "V2.2 Hybrid RAG 消融": "stage5_v2_2_hybrid_rag_ablation.md",
+    "门控阈值校准": "stage5_v2_2_gate_calibration.md",
 }
 FIELDS = {
     "l0": ("media_status", "privacy_signals", "emergency_hit", "emergency_suppressed_by_protective_cue", "latency_ms"),
     "stage1": ("is_likely_safe", "risk_score", "candidate_domains", "short_circuited", "parse_repaired"),
-    "stage2": ("violation_status", "risk_domains", "severity", "confidence", "attribution", "retrieved_precedent_ids", "parse_repaired"),
+    "stage2": ("violation_status", "risk_domains", "severity", "confidence", "attribution",
+               "retrieved_precedent_ids", "parse_repaired", "retrieval_mode", "retrieval_gate_enabled",
+               "retrieval_error"),
     "baseline": ("violation_status", "risk_domains", "disposition", "parse_repaired"),
     "decision": ("disposition", "decision_status", "is_temporary", "review_required", "review_reason", "matched_policy_rule", "risk_domains"),
 }
@@ -55,7 +59,16 @@ def project(trace, *, batch, manifest, case=None, meta=None, summary=None):
                llm_request_count=trace.get("llm_request_count"), total_tokens=trace.get("total_tokens"),
                total_cost_cny=trace.get("total_cost_cny"), costs=[pick(c, COST_FIELDS) for c in trace.get("costs", [])])
     row.update({name: pick(trace.get(name), keys) for name, keys in FIELDS.items()})
+    if row["stage2"] is not None:
+        row["stage2"]["retrieved_precedent_scores"] = [
+            pick(item, ("precedent_id", "sparse_score", "dense_score", "fusion_score"))
+            for item in trace["stage2"].get("retrieved_precedent_scores", [])
+        ]
+    row["retrieval_gate_applied"] = bool(trace.get("retrieval_gate_applied"))
+    row["retrieved_ids"] = trace.get("retrieved_ids", [])
     row["errors"] = {key: trace[key] for key in ("stage1_error", "stage2_error", "baseline_error") if trace.get(key)}
+    if trace.get("retrieval_error"):
+        row["errors"]["retrieval_error"] = trace["retrieval_error"]
     return row
 
 

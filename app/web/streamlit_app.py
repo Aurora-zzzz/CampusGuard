@@ -66,6 +66,12 @@ def show_review(row, masked, rules, boards):
                     st.caption(row["errors"].get(f"{node}_error", "路径未执行。"))
                 else:
                     st.json(row[node])
+                if node == "stage2" and row.get("retrieval_gate_applied"):
+                    retrieval_error = row["errors"].get("retrieval_error")
+                    if retrieval_error:
+                        st.warning(f"Embedding 检索故障 · {retrieval_error} · 已回退零样本")
+                    elif not row.get("retrieved_ids"):
+                        st.caption("门控 0 命中 · 已回退零样本")
                 if node in ("stage2", "baseline") and row.get(node):
                     st.caption("版规和域规则据冻结配置重建。" if history else "版规和域规则据当前配置重建。")
                     st.write(boards.get(row.get("board_id"), "无该版块规则"))

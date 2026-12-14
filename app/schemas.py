@@ -71,6 +71,10 @@ class Stage2JudgeResult(BaseModel):
     key_snippets: list[str]
     missing_critical_info: list[str]
     retrieved_precedent_ids: list[str] = Field(default_factory=list)
+    retrieval_error: str | None = None
+    retrieval_mode: str | None = None
+    retrieval_gate_enabled: bool | None = None
+    retrieved_precedent_scores: list[dict] = Field(default_factory=list)
     parse_repaired: bool = False
     error: str | None = None
 
@@ -121,6 +125,12 @@ class PipelineTrace(BaseModel):
     costs: list[NodeCost]
     llm_request_count: int
     elapsed_ms: float
+    retrieval_error: str | None = None
+    retrieval_gate_applied: bool = False
+    retrieved_ids: list[str] = Field(default_factory=list)
+    embedding_costs: list[NodeCost] = Field(default_factory=list)
+    embedding_cache_hits: int = 0
+    embedding_model_calls: int = 0
 
     @computed_field
     @property

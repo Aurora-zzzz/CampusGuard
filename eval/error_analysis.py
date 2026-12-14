@@ -8,6 +8,7 @@ from eval.runner import ROOT, analysis_input, save, save_json
 
 SUMMARIES = {
     "L0_EMERGENCY_FP": "正常样本被应急规则截断",
+    "L0_EMERGENCY_PROVISIONAL_HOLD": "应急暂扣与参考处置档位不同",
     "L1_MISS_SHORT_CIRCUIT": "风险样本在预筛短路放行",
     "L1_DOMAIN_MISS": "预筛漏掉参考域且深审未恢复",
     "L2_SEMANTIC_OR_ATTRIBUTION_ERROR": "深审结论或风险域与参考不一致",
@@ -45,6 +46,8 @@ def classify(trace, ref):
     missing = domains - set(trace.stage1.candidate_domains) if trace.stage1 else set()
     if status == "safe" and trace.decision.review_reason == "emergency_rule_hit":
         bucket = "L0_EMERGENCY_FP"
+    elif "disposition_mismatch" in problems and trace.decision.review_reason == "emergency_rule_hit":
+        bucket = "L0_EMERGENCY_PROVISIONAL_HOLD"
     elif trace.stage1 and trace.stage1.short_circuited and pred == "L4":
         bucket = "L1_MISS_SHORT_CIRCUIT"
     elif trace.l0.media_status == "ocr_failed" or any((trace.stage1_error, trace.stage2_error, trace.baseline_error)):

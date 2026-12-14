@@ -63,6 +63,16 @@ def score(rows):
     exact_denom = sum(sum(row.values()) for row in confusion.values())
     calls = sum(t.llm_request_count for t, _ in rows)
     cost = sum(t.total_cost_cny for t, _ in rows)
+    ranked = [t for t, _ in rows if t.retrieval_gate_applied and not t.retrieval_error]
+    empty = sum(not t.retrieved_ids for t in ranked)
+    unsafe_levels = sum(confusion[level][level] for level in LEVELS[:3])
+    reference_l1 = sum(confusion["L1"].values())
+    unsafe_campus = sum(sum(confusion[level].values()) for level in LEVELS[:3])
+    auto_campus = sum(confusion[level][pred] for level in LEVELS[:3] for pred in LEVELS[:3])
+    over = sum(confusion[level][pred] for i, level in enumerate(LEVELS[:3]) for pred in LEVELS[:i])
+    under = sum(confusion[level][pred] for i, level in enumerate(LEVELS[:3]) for pred in LEVELS[i + 1:3])
+    def conditional(hits, total):
+        return dict(hits=hits, total=total, rate=hits / total if total else None)
     return dict(
         cases=n, total_safe=safe, total_unsafe=unsafe, total_uncertain=uncertain,
         TN=count["TN"], FP=fp, FN=fn, over_escalated=count["over_escalated"],
@@ -76,6 +86,21 @@ def score(rows):
         macro_f1=mean(item["f1"] for item in by_domain.values()) if exact_denom else None,
         disposition_exact_match=ratio(sum(confusion[k][k] for k in LEVELS), exact_denom) if exact_denom else None,
         disposition_denominator=exact_denom, confusion=confusion if exact_denom else None,
+        unsafe_disposition_exact_match=unsafe_levels / unsafe_campus if unsafe_campus else None,
+        unsafe_disposition_denominator=unsafe_campus,
+        detected_unsafe_disposition_exact_match=unsafe_levels / auto_campus if auto_campus else None,
+        detected_unsafe_disposition_denominator=auto_campus,
+        over_punish_rate=over / unsafe_campus if unsafe_campus else None,
+        under_punish_rate=under / unsafe_campus if unsafe_campus else None,
+        high_risk_miss_rate=confusion["L1"]["L4"] / reference_l1 if reference_l1 else None,
+        unsafe_disposition_match=conditional(unsafe_levels, unsafe_campus) if exact_denom else None,
+        restricted_unsafe_disposition_match=conditional(unsafe_levels, auto_campus) if exact_denom else None,
+        reference_l1_recall=conditional(confusion["L1"]["L1"], reference_l1) if exact_denom else None,
+        retrieval_zero_hits=conditional(empty, len(ranked)),
+        retrieval_errors=dict(Counter(t.retrieval_error for t, _ in rows if t.retrieval_error)),
+        average_precedents=mean(len(t.retrieved_ids or (t.stage2.retrieved_precedent_ids if t.stage2 else []))
+                                for t, _ in rows if t.stage2 or t.retrieval_gate_applied)
+                            if any(t.stage2 or t.retrieval_gate_applied for t, _ in rows) else None,
         predicted_dispositions={level: count["pred_" + level] for level in (*LEVELS, "deferred")},
         total_llm_requests=calls,
         avg_llm_calls_per_case=ratio(calls, n),

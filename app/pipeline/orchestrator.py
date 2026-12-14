@@ -21,10 +21,12 @@ class Orchestrator:
     def __init__(
         self, client: LLMClient, *, mode: Mode, root: Path = ROOT,
         routing_overrides: dict[str, float] | None = None, live_ocr=None, ocr_cache: dict | None = None,
+        retrieval=None,
     ):
         if mode not in ("baseline", "cascade", "cascade_rag"):
             raise ValueError("unknown pipeline mode")
         self.client, self.mode = client, mode
+        self.retrieval = retrieval
         rules, self.boards = load_policies(root)
         self.routing = Routing.model_validate({**rules["routing"], **(routing_overrides or {})})
         self.domains, self.matrix = rules["domain_rules"], rules["disposition_matrix"]
@@ -46,6 +48,7 @@ class Orchestrator:
         l0 = reuse_l1.l0 if reuse_l1 else self.l0.run(case)
         board = self.boards.get(case.board_id, "当前版规未提供。")
         first = second = single = None
+        ids, retrieval_error, embedding_cost, embedding_hit = [], None, None, False
         if self.mode == "baseline":
             system = self.prompts["baseline_single"].format(
                 board_rule=board, active_domain_rules=domain_block(self.domains, set(RiskDomain)),
@@ -62,9 +65,10 @@ class Orchestrator:
             triage = reuse_l1.stage1 if reuse_l1 else first.parsed if first else None
             short_circuited = bool(triage and triage.short_circuited)
             if not l0.emergency_hit and not short_circuited:
-                second = await judge(
+                second, (ids, retrieval_error, embedding_cost, embedding_hit) = await judge(
                     self.client, self.prompts["stage2_judge"], case, l0, triage.candidate_domains if triage else [],
                     self.domains, board, self.precedents, enable_rag=self.mode == "cascade_rag",
+                    retrieval=self.retrieval,
                 )
             result = evaluate(
                 l0, short_circuited=short_circuited, judged=second.parsed if second else None,
@@ -80,6 +84,12 @@ class Orchestrator:
             baseline=single.parsed if single else None, baseline_error=single.error_code if single else None,
             costs=[*shared, *(cost for call in calls for cost in call.costs)],
             llm_request_count=len(shared) + sum(call.request_count for call in calls),
+            retrieved_ids=ids,
+            retrieval_error=retrieval_error,
+            retrieval_gate_applied=self.retrieval is not None and second is not None,
+            embedding_cache_hits=int(embedding_hit),
+            embedding_model_calls=int(embedding_cost is not None and self.retrieval[2].config.backend == "local"),
+            embedding_costs=[embedding_cost] if embedding_cost is not None else [],
             elapsed_ms=(perf_counter() - start) * 1000 + (l0.latency_ms + sum(c.latency_ms for c in shared) if reuse_l1 else 0),
         )
 
