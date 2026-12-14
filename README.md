@@ -1,4 +1,15 @@
-# CampusGuard v2.1
+# CampusGuard v2.2
+
+## V2.2 检索机制复测
+
+V2.2 为原有级联增加可选的 Sparse、Dense 与 Hybrid RRF 检索门控。三路复测共享阶段 4 的实际 L0/L1，分别执行深审。阶段 4 的历史 RAG Off 与无门控 Sparse 结果作为参照。
+
+默认入口沿用 V2.1 的无门控 Sparse。阶段 4 的 `Conditional-Go` 仍是对应冻结版本的离线评审结论。
+
+- [五列对照与逐案迁移](reports/stage5_v2_2_hybrid_rag_ablation.md)
+- [开发集门控校准](reports/stage5_v2_2_gate_calibration.md)
+
+校园回归集上 Dense 和 Hybrid 均达到 74/89 总档位一致率，与阶段 4 Sparse 参照持平。COLD 上 Dense 含待审召回 9/40，是本轮三路最高，仍低于历史 RAG Off 的 11/40。本轮作为可选机制发布。
 
 校园 UGC 多模态审核模拟系统。用轻量预筛、上下文深审和确定性策略生成可追溯的模拟处置与复核建议。
 

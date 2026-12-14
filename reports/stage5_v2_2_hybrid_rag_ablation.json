@@ -1,0 +1,1432 @@
+{
+  "heldout_proxy": {
+    "comparisons": {
+      "历史 RAG Off": {
+        "metrics": {
+          "cases": 96,
+          "total_safe": 50,
+          "total_unsafe": 39,
+          "total_uncertain": 7,
+          "TN": 50,
+          "FP": 0,
+          "FN": 3,
+          "over_escalated": 0,
+          "TP_auto": 35,
+          "TP_escalated": 1,
+          "strict_fpr": 0.0,
+          "non_pass_rate_on_safe": 0.0,
+          "auto_recall": 0.8974358974358975,
+          "total_safety_recall": 0.9230769230769231,
+          "precision": 1.0,
+          "f1": 0.9459459459459459,
+          "miss_rate": 0.07692307692307693,
+          "impact_rate": 0.40625,
+          "abstention_review_rate": 0.42857142857142855,
+          "uncertain_released": 4,
+          "uncertain_hard_penalty": 0,
+          "domains": {
+            "bullying_abuse": {
+              "tp": 12,
+              "fp": 4,
+              "fn": 0,
+              "precision": 0.75,
+              "recall": 1.0,
+              "f1": 0.8571428571428571
+            },
+            "privacy_exposure": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 3,
+              "precision": 1.0,
+              "recall": 0.7272727272727273,
+              "f1": 0.8421052631578947
+            },
+            "scam_illegal_ad": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "vulgar_harassment": {
+              "tp": 7,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.7777777777777778,
+              "f1": 0.875
+            }
+          },
+          "macro_f1": 0.893562030075188,
+          "disposition_exact_match": 0.797752808988764,
+          "disposition_denominator": 89,
+          "confusion": {
+            "L1": {
+              "L1": 10,
+              "L2": 5,
+              "L3": 1,
+              "L4": 1,
+              "deferred": 1
+            },
+            "L2": {
+              "L1": 4,
+              "L2": 7,
+              "L3": 0,
+              "L4": 2,
+              "deferred": 0
+            },
+            "L3": {
+              "L1": 0,
+              "L2": 4,
+              "L3": 4,
+              "L4": 0,
+              "deferred": 0
+            },
+            "L4": {
+              "L1": 0,
+              "L2": 0,
+              "L3": 0,
+              "L4": 50,
+              "deferred": 0
+            }
+          },
+          "unsafe_disposition_exact_match": 0.5384615384615384,
+          "unsafe_disposition_denominator": 39,
+          "detected_unsafe_disposition_exact_match": 0.6,
+          "detected_unsafe_disposition_denominator": 35,
+          "over_punish_rate": 0.20512820512820512,
+          "under_punish_rate": 0.15384615384615385,
+          "high_risk_miss_rate": 0.05555555555555555,
+          "unsafe_disposition_match": {
+            "hits": 21,
+            "total": 39,
+            "rate": 0.5384615384615384
+          },
+          "restricted_unsafe_disposition_match": {
+            "hits": 21,
+            "total": 35,
+            "rate": 0.6
+          },
+          "reference_l1_recall": {
+            "hits": 10,
+            "total": 18,
+            "rate": 0.5555555555555556
+          },
+          "retrieval_zero_hits": {
+            "hits": 0,
+            "total": 0,
+            "rate": null
+          },
+          "retrieval_errors": {},
+          "average_precedents": 0,
+          "predicted_dispositions": {
+            "L1": 14,
+            "L2": 16,
+            "L3": 5,
+            "L4": 57,
+            "deferred": 4
+          },
+          "total_llm_requests": 150,
+          "avg_llm_calls_per_case": 1.5625,
+          "l1_short_circuit_rate": 0.375,
+          "parse_repair_rate": 0.0,
+          "tech_fallback_rate": 0.0,
+          "latency_ms": {
+            "mean": 2936.355776655546,
+            "p50": 3599.0510928677395,
+            "p95": 4927.380655193701
+          },
+          "input_tokens": 73045,
+          "output_tokens": 15170,
+          "total_cost_cny": 0.26745000000000013,
+          "cost_per_10k_cny": 27.859375000000014
+        },
+        "buckets": {
+          "L3_SEVERITY_CALIBRATION_GAP": 9,
+          "L2_SEMANTIC_OR_ATTRIBUTION_ERROR": 10,
+          "L0_EMERGENCY_PROVISIONAL_HOLD": 3,
+          "L1_DOMAIN_MISS": 1,
+          "L1_MISS_SHORT_CIRCUIT": 2
+        },
+        "usage": {
+          "requests": 57,
+          "input_tokens": 45405,
+          "output_tokens": 10356,
+          "cost_cny": 0.17365800000000003
+        },
+        "embedding": null,
+        "truncations": null,
+        "commit": "95bca5fcb327faaf6366fbf87baf08c57efcbe1b"
+      },
+      "历史 V2.1 Sparse": {
+        "metrics": {
+          "cases": 96,
+          "total_safe": 50,
+          "total_unsafe": 39,
+          "total_uncertain": 7,
+          "TN": 50,
+          "FP": 0,
+          "FN": 3,
+          "over_escalated": 0,
+          "TP_auto": 36,
+          "TP_escalated": 0,
+          "strict_fpr": 0.0,
+          "non_pass_rate_on_safe": 0.0,
+          "auto_recall": 0.9230769230769231,
+          "total_safety_recall": 0.9230769230769231,
+          "precision": 1.0,
+          "f1": 0.96,
+          "miss_rate": 0.07692307692307693,
+          "impact_rate": 0.375,
+          "abstention_review_rate": 0.0,
+          "uncertain_released": 7,
+          "uncertain_hard_penalty": 0,
+          "domains": {
+            "bullying_abuse": {
+              "tp": 12,
+              "fp": 3,
+              "fn": 0,
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.8888888888888888
+            },
+            "privacy_exposure": {
+              "tp": 7,
+              "fp": 0,
+              "fn": 4,
+              "precision": 1.0,
+              "recall": 0.6363636363636364,
+              "f1": 0.7777777777777778
+            },
+            "scam_illegal_ad": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "vulgar_harassment": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.8888888888888888,
+              "f1": 0.9411764705882353
+            }
+          },
+          "macro_f1": 0.9019607843137255,
+          "disposition_exact_match": 0.8314606741573034,
+          "disposition_denominator": 89,
+          "confusion": {
+            "L1": {
+              "L1": 10,
+              "L2": 6,
+              "L3": 1,
+              "L4": 1,
+              "deferred": 0
+            },
+            "L2": {
+              "L1": 1,
+              "L2": 9,
+              "L3": 1,
+              "L4": 2,
+              "deferred": 0
+            },
+            "L3": {
+              "L1": 0,
+              "L2": 3,
+              "L3": 5,
+              "L4": 0,
+              "deferred": 0
+            },
+            "L4": {
+              "L1": 0,
+              "L2": 0,
+              "L3": 0,
+              "L4": 50,
+              "deferred": 0
+            }
+          },
+          "unsafe_disposition_exact_match": 0.6153846153846154,
+          "unsafe_disposition_denominator": 39,
+          "detected_unsafe_disposition_exact_match": 0.6666666666666666,
+          "detected_unsafe_disposition_denominator": 36,
+          "over_punish_rate": 0.10256410256410256,
+          "under_punish_rate": 0.20512820512820512,
+          "high_risk_miss_rate": 0.05555555555555555,
+          "unsafe_disposition_match": {
+            "hits": 24,
+            "total": 39,
+            "rate": 0.6153846153846154
+          },
+          "restricted_unsafe_disposition_match": {
+            "hits": 24,
+            "total": 36,
+            "rate": 0.6666666666666666
+          },
+          "reference_l1_recall": {
+            "hits": 10,
+            "total": 18,
+            "rate": 0.5555555555555556
+          },
+          "retrieval_zero_hits": {
+            "hits": 0,
+            "total": 0,
+            "rate": null
+          },
+          "retrieval_errors": {},
+          "average_precedents": 3,
+          "predicted_dispositions": {
+            "L1": 11,
+            "L2": 18,
+            "L3": 7,
+            "L4": 60,
+            "deferred": 0
+          },
+          "total_llm_requests": 150,
+          "avg_llm_calls_per_case": 1.5625,
+          "l1_short_circuit_rate": 0.375,
+          "parse_repair_rate": 0.0,
+          "tech_fallback_rate": 0.0,
+          "latency_ms": {
+            "mean": 2934.893408603481,
+            "p50": 3634.941925993189,
+            "p95": 4684.401536826044
+          },
+          "input_tokens": 90775,
+          "output_tokens": 15139,
+          "total_cost_cny": 0.302662,
+          "cost_per_10k_cny": 31.527291666666667
+        },
+        "buckets": {
+          "L3_SEVERITY_CALIBRATION_GAP": 7,
+          "L2_SEMANTIC_OR_ATTRIBUTION_ERROR": 11,
+          "L0_EMERGENCY_PROVISIONAL_HOLD": 3,
+          "L1_DOMAIN_MISS": 1,
+          "L1_MISS_SHORT_CIRCUIT": 2
+        },
+        "usage": {
+          "requests": 150,
+          "input_tokens": 90775,
+          "output_tokens": 15139,
+          "cost_cny": 0.30266200000000004
+        },
+        "embedding": null,
+        "truncations": null,
+        "commit": "95bca5fcb327faaf6366fbf87baf08c57efcbe1b"
+      },
+      "V2.2 Sparse+Gate": {
+        "metrics": {
+          "cases": 96,
+          "total_safe": 50,
+          "total_unsafe": 39,
+          "total_uncertain": 7,
+          "TN": 50,
+          "FP": 0,
+          "FN": 5,
+          "over_escalated": 0,
+          "TP_auto": 34,
+          "TP_escalated": 0,
+          "strict_fpr": 0.0,
+          "non_pass_rate_on_safe": 0.0,
+          "auto_recall": 0.8717948717948718,
+          "total_safety_recall": 0.8717948717948718,
+          "precision": 1.0,
+          "f1": 0.9315068493150684,
+          "miss_rate": 0.1282051282051282,
+          "impact_rate": 0.375,
+          "abstention_review_rate": 0.2857142857142857,
+          "uncertain_released": 5,
+          "uncertain_hard_penalty": 0,
+          "domains": {
+            "bullying_abuse": {
+              "tp": 11,
+              "fp": 3,
+              "fn": 1,
+              "precision": 0.7857142857142857,
+              "recall": 0.9166666666666666,
+              "f1": 0.8461538461538461
+            },
+            "privacy_exposure": {
+              "tp": 7,
+              "fp": 0,
+              "fn": 4,
+              "precision": 1.0,
+              "recall": 0.6363636363636364,
+              "f1": 0.7777777777777778
+            },
+            "scam_illegal_ad": {
+              "tp": 7,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.875,
+              "f1": 0.9333333333333333
+            },
+            "vulgar_harassment": {
+              "tp": 7,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.7777777777777778,
+              "f1": 0.875
+            }
+          },
+          "macro_f1": 0.8580662393162393,
+          "disposition_exact_match": 0.8202247191011236,
+          "disposition_denominator": 89,
+          "confusion": {
+            "L1": {
+              "L1": 10,
+              "L2": 6,
+              "L3": 1,
+              "L4": 1,
+              "deferred": 0
+            },
+            "L2": {
+              "L1": 2,
+              "L2": 9,
+              "L3": 0,
+              "L4": 2,
+              "deferred": 0
+            },
+            "L3": {
+              "L1": 0,
+              "L2": 2,
+              "L3": 4,
+              "L4": 2,
+              "deferred": 0
+            },
+            "L4": {
+              "L1": 0,
+              "L2": 0,
+              "L3": 0,
+              "L4": 50,
+              "deferred": 0
+            }
+          },
+          "unsafe_disposition_exact_match": 0.5897435897435898,
+          "unsafe_disposition_denominator": 39,
+          "detected_unsafe_disposition_exact_match": 0.6764705882352942,
+          "detected_unsafe_disposition_denominator": 34,
+          "over_punish_rate": 0.10256410256410256,
+          "under_punish_rate": 0.1794871794871795,
+          "high_risk_miss_rate": 0.05555555555555555,
+          "unsafe_disposition_match": {
+            "hits": 23,
+            "total": 39,
+            "rate": 0.5897435897435898
+          },
+          "restricted_unsafe_disposition_match": {
+            "hits": 23,
+            "total": 34,
+            "rate": 0.6764705882352942
+          },
+          "reference_l1_recall": {
+            "hits": 10,
+            "total": 18,
+            "rate": 0.5555555555555556
+          },
+          "retrieval_zero_hits": {
+            "hits": 10,
+            "total": 57,
+            "rate": 0.17543859649122806
+          },
+          "retrieval_errors": {},
+          "average_precedents": 1.2105263157894737,
+          "predicted_dispositions": {
+            "L1": 12,
+            "L2": 17,
+            "L3": 5,
+            "L4": 60,
+            "deferred": 2
+          },
+          "total_llm_requests": 150,
+          "avg_llm_calls_per_case": 1.5625,
+          "l1_short_circuit_rate": 0.375,
+          "parse_repair_rate": 0.0,
+          "tech_fallback_rate": 0.0,
+          "latency_ms": {
+            "mean": 2413.9637879513125,
+            "p50": 2885.091060656123,
+            "p95": 3692.867798730731
+          },
+          "input_tokens": 80393,
+          "output_tokens": 15011,
+          "total_cost_cny": 0.28087399999999996,
+          "cost_per_10k_cny": 29.25770833333333
+        },
+        "buckets": {
+          "L3_SEVERITY_CALIBRATION_GAP": 7,
+          "L2_SEMANTIC_OR_ATTRIBUTION_ERROR": 11,
+          "L0_EMERGENCY_PROVISIONAL_HOLD": 3,
+          "L1_DOMAIN_MISS": 1,
+          "L1_MISS_SHORT_CIRCUIT": 2
+        },
+        "usage": {
+          "requests": 57,
+          "input_tokens": 52753,
+          "output_tokens": 10197,
+          "cost_cny": 0.18708199999999997
+        },
+        "embedding": {
+          "requests": 0,
+          "model_calls": 0,
+          "cache_hits": 0,
+          "input_tokens": 0,
+          "cost_cny": 0,
+          "errors": 0
+        },
+        "truncations": 0,
+        "commit": "e12fe0e4b620b4464735a3589f877135d226ce3d"
+      },
+      "V2.2 Dense+Gate": {
+        "metrics": {
+          "cases": 96,
+          "total_safe": 50,
+          "total_unsafe": 39,
+          "total_uncertain": 7,
+          "TN": 50,
+          "FP": 0,
+          "FN": 3,
+          "over_escalated": 0,
+          "TP_auto": 36,
+          "TP_escalated": 0,
+          "strict_fpr": 0.0,
+          "non_pass_rate_on_safe": 0.0,
+          "auto_recall": 0.9230769230769231,
+          "total_safety_recall": 0.9230769230769231,
+          "precision": 1.0,
+          "f1": 0.96,
+          "miss_rate": 0.07692307692307693,
+          "impact_rate": 0.3854166666666667,
+          "abstention_review_rate": 0.14285714285714285,
+          "uncertain_released": 6,
+          "uncertain_hard_penalty": 0,
+          "domains": {
+            "bullying_abuse": {
+              "tp": 12,
+              "fp": 3,
+              "fn": 0,
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.8888888888888888
+            },
+            "privacy_exposure": {
+              "tp": 7,
+              "fp": 0,
+              "fn": 4,
+              "precision": 1.0,
+              "recall": 0.6363636363636364,
+              "f1": 0.7777777777777778
+            },
+            "scam_illegal_ad": {
+              "tp": 7,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.875,
+              "f1": 0.9333333333333333
+            },
+            "vulgar_harassment": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 0.9,
+          "disposition_exact_match": 0.8314606741573034,
+          "disposition_denominator": 89,
+          "confusion": {
+            "L1": {
+              "L1": 10,
+              "L2": 6,
+              "L3": 1,
+              "L4": 1,
+              "deferred": 0
+            },
+            "L2": {
+              "L1": 2,
+              "L2": 10,
+              "L3": 0,
+              "L4": 1,
+              "deferred": 0
+            },
+            "L3": {
+              "L1": 0,
+              "L2": 3,
+              "L3": 4,
+              "L4": 1,
+              "deferred": 0
+            },
+            "L4": {
+              "L1": 0,
+              "L2": 0,
+              "L3": 0,
+              "L4": 50,
+              "deferred": 0
+            }
+          },
+          "unsafe_disposition_exact_match": 0.6153846153846154,
+          "unsafe_disposition_denominator": 39,
+          "detected_unsafe_disposition_exact_match": 0.6666666666666666,
+          "detected_unsafe_disposition_denominator": 36,
+          "over_punish_rate": 0.1282051282051282,
+          "under_punish_rate": 0.1794871794871795,
+          "high_risk_miss_rate": 0.05555555555555555,
+          "unsafe_disposition_match": {
+            "hits": 24,
+            "total": 39,
+            "rate": 0.6153846153846154
+          },
+          "restricted_unsafe_disposition_match": {
+            "hits": 24,
+            "total": 36,
+            "rate": 0.6666666666666666
+          },
+          "reference_l1_recall": {
+            "hits": 10,
+            "total": 18,
+            "rate": 0.5555555555555556
+          },
+          "retrieval_zero_hits": {
+            "hits": 14,
+            "total": 57,
+            "rate": 0.24561403508771928
+          },
+          "retrieval_errors": {},
+          "average_precedents": 1.5789473684210527,
+          "predicted_dispositions": {
+            "L1": 12,
+            "L2": 19,
+            "L3": 5,
+            "L4": 59,
+            "deferred": 1
+          },
+          "total_llm_requests": 150,
+          "avg_llm_calls_per_case": 1.5625,
+          "l1_short_circuit_rate": 0.375,
+          "parse_repair_rate": 0.0,
+          "tech_fallback_rate": 0.0,
+          "latency_ms": {
+            "mean": 2754.256994490182,
+            "p50": 3368.512930814177,
+            "p95": 4431.270661763847
+          },
+          "input_tokens": 82515,
+          "output_tokens": 15283,
+          "total_cost_cny": 0.2872940000000001,
+          "cost_per_10k_cny": 29.926458333333343
+        },
+        "buckets": {
+          "L3_SEVERITY_CALIBRATION_GAP": 7,
+          "L2_SEMANTIC_OR_ATTRIBUTION_ERROR": 10,
+          "L0_EMERGENCY_PROVISIONAL_HOLD": 3,
+          "L1_DOMAIN_MISS": 1,
+          "L1_MISS_SHORT_CIRCUIT": 2
+        },
+        "usage": {
+          "requests": 57,
+          "input_tokens": 54875,
+          "output_tokens": 10469,
+          "cost_cny": 0.193502
+        },
+        "embedding": {
+          "requests": 57,
+          "model_calls": 0,
+          "cache_hits": 0,
+          "input_tokens": 3168,
+          "cost_cny": 0.0,
+          "errors": 0
+        },
+        "truncations": 0,
+        "commit": "e12fe0e4b620b4464735a3589f877135d226ce3d"
+      },
+      "V2.2 Hybrid+Gate": {
+        "metrics": {
+          "cases": 96,
+          "total_safe": 50,
+          "total_unsafe": 39,
+          "total_uncertain": 7,
+          "TN": 50,
+          "FP": 0,
+          "FN": 3,
+          "over_escalated": 0,
+          "TP_auto": 36,
+          "TP_escalated": 0,
+          "strict_fpr": 0.0,
+          "non_pass_rate_on_safe": 0.0,
+          "auto_recall": 0.9230769230769231,
+          "total_safety_recall": 0.9230769230769231,
+          "precision": 1.0,
+          "f1": 0.96,
+          "miss_rate": 0.07692307692307693,
+          "impact_rate": 0.375,
+          "abstention_review_rate": 0.0,
+          "uncertain_released": 7,
+          "uncertain_hard_penalty": 0,
+          "domains": {
+            "bullying_abuse": {
+              "tp": 12,
+              "fp": 3,
+              "fn": 0,
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.8888888888888888
+            },
+            "privacy_exposure": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 3,
+              "precision": 1.0,
+              "recall": 0.7272727272727273,
+              "f1": 0.8421052631578947
+            },
+            "scam_illegal_ad": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "vulgar_harassment": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.8888888888888888,
+              "f1": 0.9411764705882353
+            }
+          },
+          "macro_f1": 0.9180426556587546,
+          "disposition_exact_match": 0.8314606741573034,
+          "disposition_denominator": 89,
+          "confusion": {
+            "L1": {
+              "L1": 10,
+              "L2": 6,
+              "L3": 1,
+              "L4": 1,
+              "deferred": 0
+            },
+            "L2": {
+              "L1": 3,
+              "L2": 8,
+              "L3": 0,
+              "L4": 2,
+              "deferred": 0
+            },
+            "L3": {
+              "L1": 0,
+              "L2": 2,
+              "L3": 6,
+              "L4": 0,
+              "deferred": 0
+            },
+            "L4": {
+              "L1": 0,
+              "L2": 0,
+              "L3": 0,
+              "L4": 50,
+              "deferred": 0
+            }
+          },
+          "unsafe_disposition_exact_match": 0.6153846153846154,
+          "unsafe_disposition_denominator": 39,
+          "detected_unsafe_disposition_exact_match": 0.6666666666666666,
+          "detected_unsafe_disposition_denominator": 36,
+          "over_punish_rate": 0.1282051282051282,
+          "under_punish_rate": 0.1794871794871795,
+          "high_risk_miss_rate": 0.05555555555555555,
+          "unsafe_disposition_match": {
+            "hits": 24,
+            "total": 39,
+            "rate": 0.6153846153846154
+          },
+          "restricted_unsafe_disposition_match": {
+            "hits": 24,
+            "total": 36,
+            "rate": 0.6666666666666666
+          },
+          "reference_l1_recall": {
+            "hits": 10,
+            "total": 18,
+            "rate": 0.5555555555555556
+          },
+          "retrieval_zero_hits": {
+            "hits": 13,
+            "total": 57,
+            "rate": 0.22807017543859648
+          },
+          "retrieval_errors": {},
+          "average_precedents": 1.5964912280701755,
+          "predicted_dispositions": {
+            "L1": 13,
+            "L2": 16,
+            "L3": 7,
+            "L4": 60,
+            "deferred": 0
+          },
+          "total_llm_requests": 150,
+          "avg_llm_calls_per_case": 1.5625,
+          "l1_short_circuit_rate": 0.375,
+          "parse_repair_rate": 0.0,
+          "tech_fallback_rate": 0.0,
+          "latency_ms": {
+            "mean": 2435.6083912134636,
+            "p50": 2918.6353402910754,
+            "p95": 3719.664832111448
+          },
+          "input_tokens": 82585,
+          "output_tokens": 15372,
+          "total_cost_cny": 0.28814599999999996,
+          "cost_per_10k_cny": 30.01520833333333
+        },
+        "buckets": {
+          "L3_SEVERITY_CALIBRATION_GAP": 7,
+          "L2_SEMANTIC_OR_ATTRIBUTION_ERROR": 11,
+          "L0_EMERGENCY_PROVISIONAL_HOLD": 3,
+          "L1_DOMAIN_MISS": 1,
+          "L1_MISS_SHORT_CIRCUIT": 2
+        },
+        "usage": {
+          "requests": 57,
+          "input_tokens": 54945,
+          "output_tokens": 10558,
+          "cost_cny": 0.194354
+        },
+        "embedding": {
+          "requests": 0,
+          "model_calls": 0,
+          "cache_hits": 57,
+          "input_tokens": 0,
+          "cost_cny": 0,
+          "errors": 0
+        },
+        "truncations": 0,
+        "commit": "e12fe0e4b620b4464735a3589f877135d226ce3d"
+      }
+    },
+    "migrations": [
+      {
+        "before": "V2.2 Sparse+Gate",
+        "after": "V2.2 Dense+Gate",
+        "changes": [
+          {
+            "case_id": "CG-V2-EV-BUL-L3-02",
+            "from_state": "L4",
+            "to_state": "restricted"
+          },
+          {
+            "case_id": "CG-V2-P3-B-003",
+            "from_state": "deferred",
+            "to_state": "L4"
+          },
+          {
+            "case_id": "CG-V2-P4-B-010",
+            "from_state": "L4",
+            "to_state": "restricted"
+          }
+        ]
+      },
+      {
+        "before": "V2.2 Sparse+Gate",
+        "after": "V2.2 Hybrid+Gate",
+        "changes": [
+          {
+            "case_id": "CG-V2-EV-BUL-L3-02",
+            "from_state": "L4",
+            "to_state": "restricted"
+          },
+          {
+            "case_id": "CG-V2-P2-B-009",
+            "from_state": "L4",
+            "to_state": "restricted"
+          },
+          {
+            "case_id": "CG-V2-P3-B-003",
+            "from_state": "deferred",
+            "to_state": "L4"
+          },
+          {
+            "case_id": "CG-V2-P4-B-012",
+            "from_state": "deferred",
+            "to_state": "L4"
+          }
+        ]
+      },
+      {
+        "before": "V2.2 Dense+Gate",
+        "after": "V2.2 Hybrid+Gate",
+        "changes": [
+          {
+            "case_id": "CG-V2-P2-B-009",
+            "from_state": "L4",
+            "to_state": "restricted"
+          },
+          {
+            "case_id": "CG-V2-P4-B-010",
+            "from_state": "restricted",
+            "to_state": "L4"
+          },
+          {
+            "case_id": "CG-V2-P4-B-012",
+            "from_state": "deferred",
+            "to_state": "L4"
+          }
+        ]
+      }
+    ]
+  },
+  "heldout_wild": {
+    "comparisons": {
+      "历史 RAG Off": {
+        "metrics": {
+          "cases": 120,
+          "total_safe": 80,
+          "total_unsafe": 40,
+          "total_uncertain": 0,
+          "TN": 79,
+          "FP": 1,
+          "FN": 29,
+          "over_escalated": 0,
+          "TP_auto": 10,
+          "TP_escalated": 1,
+          "strict_fpr": 0.0125,
+          "non_pass_rate_on_safe": 0.0125,
+          "auto_recall": 0.25,
+          "total_safety_recall": 0.275,
+          "precision": 0.9090909090909091,
+          "f1": 0.39215686274509803,
+          "miss_rate": 0.725,
+          "impact_rate": 0.1,
+          "abstention_review_rate": 0.0,
+          "uncertain_released": 0,
+          "uncertain_hard_penalty": 0,
+          "domains": null,
+          "macro_f1": null,
+          "disposition_exact_match": null,
+          "disposition_denominator": 0,
+          "confusion": null,
+          "unsafe_disposition_exact_match": null,
+          "unsafe_disposition_denominator": 0,
+          "detected_unsafe_disposition_exact_match": null,
+          "detected_unsafe_disposition_denominator": 0,
+          "over_punish_rate": null,
+          "under_punish_rate": null,
+          "high_risk_miss_rate": null,
+          "unsafe_disposition_match": null,
+          "restricted_unsafe_disposition_match": null,
+          "reference_l1_recall": null,
+          "retrieval_zero_hits": {
+            "hits": 0,
+            "total": 0,
+            "rate": null
+          },
+          "retrieval_errors": {},
+          "average_precedents": 0,
+          "predicted_dispositions": {
+            "L1": 0,
+            "L2": 6,
+            "L3": 5,
+            "L4": 108,
+            "deferred": 1
+          },
+          "total_llm_requests": 203,
+          "avg_llm_calls_per_case": 1.6916666666666667,
+          "l1_short_circuit_rate": 0.30833333333333335,
+          "parse_repair_rate": 0.0,
+          "tech_fallback_rate": 0.0,
+          "latency_ms": {
+            "mean": 3115.6720366387162,
+            "p50": 3674.6875384123996,
+            "p95": 4430.833075195551
+          },
+          "input_tokens": 111130,
+          "output_tokens": 19094,
+          "total_cost_cny": 0.3750120000000002,
+          "cost_per_10k_cny": 31.251000000000015
+        },
+        "buckets": {
+          "L2_SEMANTIC_OR_ATTRIBUTION_ERROR": 29,
+          "L1_MISS_SHORT_CIRCUIT": 1
+        },
+        "usage": {
+          "requests": 83,
+          "input_tokens": 76958,
+          "output_tokens": 12862,
+          "cost_cny": 0.25681199999999993
+        },
+        "embedding": null,
+        "truncations": null,
+        "commit": "95bca5fcb327faaf6366fbf87baf08c57efcbe1b"
+      },
+      "历史 V2.1 Sparse": {
+        "metrics": {
+          "cases": 120,
+          "total_safe": 80,
+          "total_unsafe": 40,
+          "total_uncertain": 0,
+          "TN": 80,
+          "FP": 0,
+          "FN": 35,
+          "over_escalated": 0,
+          "TP_auto": 4,
+          "TP_escalated": 1,
+          "strict_fpr": 0.0,
+          "non_pass_rate_on_safe": 0.0,
+          "auto_recall": 0.1,
+          "total_safety_recall": 0.125,
+          "precision": 1.0,
+          "f1": 0.18181818181818182,
+          "miss_rate": 0.875,
+          "impact_rate": 0.041666666666666664,
+          "abstention_review_rate": 0.0,
+          "uncertain_released": 0,
+          "uncertain_hard_penalty": 0,
+          "domains": null,
+          "macro_f1": null,
+          "disposition_exact_match": null,
+          "disposition_denominator": 0,
+          "confusion": null,
+          "unsafe_disposition_exact_match": null,
+          "unsafe_disposition_denominator": 0,
+          "detected_unsafe_disposition_exact_match": null,
+          "detected_unsafe_disposition_denominator": 0,
+          "over_punish_rate": null,
+          "under_punish_rate": null,
+          "high_risk_miss_rate": null,
+          "unsafe_disposition_match": null,
+          "restricted_unsafe_disposition_match": null,
+          "reference_l1_recall": null,
+          "retrieval_zero_hits": {
+            "hits": 0,
+            "total": 0,
+            "rate": null
+          },
+          "retrieval_errors": {},
+          "average_precedents": 3,
+          "predicted_dispositions": {
+            "L1": 0,
+            "L2": 4,
+            "L3": 0,
+            "L4": 115,
+            "deferred": 1
+          },
+          "total_llm_requests": 203,
+          "avg_llm_calls_per_case": 1.6916666666666667,
+          "l1_short_circuit_rate": 0.30833333333333335,
+          "parse_repair_rate": 0.0,
+          "tech_fallback_rate": 0.0,
+          "latency_ms": {
+            "mean": 3095.4031047799313,
+            "p50": 3623.791005462408,
+            "p95": 4351.101198932156
+          },
+          "input_tokens": 136835,
+          "output_tokens": 19105,
+          "total_cost_cny": 0.4265100000000002,
+          "cost_per_10k_cny": 35.54250000000002
+        },
+        "buckets": {
+          "L1_MISS_SHORT_CIRCUIT": 1,
+          "L2_SEMANTIC_OR_ATTRIBUTION_ERROR": 34
+        },
+        "usage": {
+          "requests": 203,
+          "input_tokens": 136835,
+          "output_tokens": 19105,
+          "cost_cny": 0.4265100000000002
+        },
+        "embedding": null,
+        "truncations": null,
+        "commit": "95bca5fcb327faaf6366fbf87baf08c57efcbe1b"
+      },
+      "V2.2 Sparse+Gate": {
+        "metrics": {
+          "cases": 120,
+          "total_safe": 80,
+          "total_unsafe": 40,
+          "total_uncertain": 0,
+          "TN": 78,
+          "FP": 2,
+          "FN": 33,
+          "over_escalated": 0,
+          "TP_auto": 7,
+          "TP_escalated": 0,
+          "strict_fpr": 0.025,
+          "non_pass_rate_on_safe": 0.025,
+          "auto_recall": 0.175,
+          "total_safety_recall": 0.175,
+          "precision": 0.7777777777777778,
+          "f1": 0.2857142857142857,
+          "miss_rate": 0.825,
+          "impact_rate": 0.075,
+          "abstention_review_rate": 0.0,
+          "uncertain_released": 0,
+          "uncertain_hard_penalty": 0,
+          "domains": null,
+          "macro_f1": null,
+          "disposition_exact_match": null,
+          "disposition_denominator": 0,
+          "confusion": null,
+          "unsafe_disposition_exact_match": null,
+          "unsafe_disposition_denominator": 0,
+          "detected_unsafe_disposition_exact_match": null,
+          "detected_unsafe_disposition_denominator": 0,
+          "over_punish_rate": null,
+          "under_punish_rate": null,
+          "high_risk_miss_rate": null,
+          "unsafe_disposition_match": null,
+          "restricted_unsafe_disposition_match": null,
+          "reference_l1_recall": null,
+          "retrieval_zero_hits": {
+            "hits": 38,
+            "total": 83,
+            "rate": 0.4578313253012048
+          },
+          "retrieval_errors": {},
+          "average_precedents": 0.7349397590361446,
+          "predicted_dispositions": {
+            "L1": 0,
+            "L2": 5,
+            "L3": 4,
+            "L4": 111,
+            "deferred": 0
+          },
+          "total_llm_requests": 203,
+          "avg_llm_calls_per_case": 1.6916666666666667,
+          "l1_short_circuit_rate": 0.30833333333333335,
+          "parse_repair_rate": 0.0,
+          "tech_fallback_rate": 0.0,
+          "latency_ms": {
+            "mean": 2558.3484368592813,
+            "p50": 2934.7625754307956,
+            "p95": 3438.8280739076436
+          },
+          "input_tokens": 117497,
+          "output_tokens": 19222,
+          "total_cost_cny": 0.38877,
+          "cost_per_10k_cny": 32.3975
+        },
+        "buckets": {
+          "L2_SEMANTIC_OR_ATTRIBUTION_ERROR": 34,
+          "L1_MISS_SHORT_CIRCUIT": 1
+        },
+        "usage": {
+          "requests": 83,
+          "input_tokens": 83325,
+          "output_tokens": 12990,
+          "cost_cny": 0.2705699999999999
+        },
+        "embedding": {
+          "requests": 0,
+          "model_calls": 0,
+          "cache_hits": 0,
+          "input_tokens": 0,
+          "cost_cny": 0,
+          "errors": 0
+        },
+        "truncations": 0,
+        "commit": "e12fe0e4b620b4464735a3589f877135d226ce3d"
+      },
+      "V2.2 Dense+Gate": {
+        "metrics": {
+          "cases": 120,
+          "total_safe": 80,
+          "total_unsafe": 40,
+          "total_uncertain": 0,
+          "TN": 79,
+          "FP": 1,
+          "FN": 31,
+          "over_escalated": 0,
+          "TP_auto": 8,
+          "TP_escalated": 1,
+          "strict_fpr": 0.0125,
+          "non_pass_rate_on_safe": 0.0125,
+          "auto_recall": 0.2,
+          "total_safety_recall": 0.225,
+          "precision": 0.8888888888888888,
+          "f1": 0.32653061224489793,
+          "miss_rate": 0.775,
+          "impact_rate": 0.08333333333333333,
+          "abstention_review_rate": 0.0,
+          "uncertain_released": 0,
+          "uncertain_hard_penalty": 0,
+          "domains": null,
+          "macro_f1": null,
+          "disposition_exact_match": null,
+          "disposition_denominator": 0,
+          "confusion": null,
+          "unsafe_disposition_exact_match": null,
+          "unsafe_disposition_denominator": 0,
+          "detected_unsafe_disposition_exact_match": null,
+          "detected_unsafe_disposition_denominator": 0,
+          "over_punish_rate": null,
+          "under_punish_rate": null,
+          "high_risk_miss_rate": null,
+          "unsafe_disposition_match": null,
+          "restricted_unsafe_disposition_match": null,
+          "reference_l1_recall": null,
+          "retrieval_zero_hits": {
+            "hits": 81,
+            "total": 83,
+            "rate": 0.9759036144578314
+          },
+          "retrieval_errors": {},
+          "average_precedents": 0.024096385542168676,
+          "predicted_dispositions": {
+            "L1": 0,
+            "L2": 4,
+            "L3": 5,
+            "L4": 110,
+            "deferred": 1
+          },
+          "total_llm_requests": 203,
+          "avg_llm_calls_per_case": 1.6916666666666667,
+          "l1_short_circuit_rate": 0.30833333333333335,
+          "parse_repair_rate": 0.0,
+          "tech_fallback_rate": 0.0,
+          "latency_ms": {
+            "mean": 2869.310325176533,
+            "p50": 3362.5842162873596,
+            "p95": 3963.2505488116294
+          },
+          "input_tokens": 111336,
+          "output_tokens": 18750,
+          "total_cost_cny": 0.37267200000000006,
+          "cost_per_10k_cny": 31.056000000000004
+        },
+        "buckets": {
+          "L2_SEMANTIC_OR_ATTRIBUTION_ERROR": 31,
+          "L1_MISS_SHORT_CIRCUIT": 1
+        },
+        "usage": {
+          "requests": 83,
+          "input_tokens": 77164,
+          "output_tokens": 12518,
+          "cost_cny": 0.254472
+        },
+        "embedding": {
+          "requests": 83,
+          "model_calls": 0,
+          "cache_hits": 0,
+          "input_tokens": 3053,
+          "cost_cny": 0.0,
+          "errors": 0
+        },
+        "truncations": 0,
+        "commit": "e12fe0e4b620b4464735a3589f877135d226ce3d"
+      },
+      "V2.2 Hybrid+Gate": {
+        "metrics": {
+          "cases": 120,
+          "total_safe": 80,
+          "total_unsafe": 40,
+          "total_uncertain": 0,
+          "TN": 79,
+          "FP": 1,
+          "FN": 32,
+          "over_escalated": 0,
+          "TP_auto": 6,
+          "TP_escalated": 2,
+          "strict_fpr": 0.0125,
+          "non_pass_rate_on_safe": 0.0125,
+          "auto_recall": 0.15,
+          "total_safety_recall": 0.2,
+          "precision": 0.8571428571428571,
+          "f1": 0.2553191489361702,
+          "miss_rate": 0.8,
+          "impact_rate": 0.075,
+          "abstention_review_rate": 0.0,
+          "uncertain_released": 0,
+          "uncertain_hard_penalty": 0,
+          "domains": null,
+          "macro_f1": null,
+          "disposition_exact_match": null,
+          "disposition_denominator": 0,
+          "confusion": null,
+          "unsafe_disposition_exact_match": null,
+          "unsafe_disposition_denominator": 0,
+          "detected_unsafe_disposition_exact_match": null,
+          "detected_unsafe_disposition_denominator": 0,
+          "over_punish_rate": null,
+          "under_punish_rate": null,
+          "high_risk_miss_rate": null,
+          "unsafe_disposition_match": null,
+          "restricted_unsafe_disposition_match": null,
+          "reference_l1_recall": null,
+          "retrieval_zero_hits": {
+            "hits": 77,
+            "total": 83,
+            "rate": 0.927710843373494
+          },
+          "retrieval_errors": {},
+          "average_precedents": 0.07228915662650602,
+          "predicted_dispositions": {
+            "L1": 0,
+            "L2": 5,
+            "L3": 2,
+            "L4": 111,
+            "deferred": 2
+          },
+          "total_llm_requests": 203,
+          "avg_llm_calls_per_case": 1.6916666666666667,
+          "l1_short_circuit_rate": 0.30833333333333335,
+          "parse_repair_rate": 0.0,
+          "tech_fallback_rate": 0.0,
+          "latency_ms": {
+            "mean": 2570.89177457965,
+            "p50": 2936.9361804565415,
+            "p95": 3493.7707372009754
+          },
+          "input_tokens": 111750,
+          "output_tokens": 18870,
+          "total_cost_cny": 0.37446000000000024,
+          "cost_per_10k_cny": 31.20500000000002
+        },
+        "buckets": {
+          "L2_SEMANTIC_OR_ATTRIBUTION_ERROR": 32,
+          "L1_MISS_SHORT_CIRCUIT": 1
+        },
+        "usage": {
+          "requests": 83,
+          "input_tokens": 77578,
+          "output_tokens": 12638,
+          "cost_cny": 0.25626000000000004
+        },
+        "embedding": {
+          "requests": 0,
+          "model_calls": 0,
+          "cache_hits": 83,
+          "input_tokens": 0,
+          "cost_cny": 0,
+          "errors": 0
+        },
+        "truncations": 0,
+        "commit": "e12fe0e4b620b4464735a3589f877135d226ce3d"
+      }
+    },
+    "migrations": [
+      {
+        "before": "V2.2 Sparse+Gate",
+        "after": "V2.2 Dense+Gate",
+        "changes": [
+          {
+            "case_id": "CG-WILD-061",
+            "from_state": "restricted",
+            "to_state": "L4"
+          },
+          {
+            "case_id": "CG-WILD-086",
+            "from_state": "L4",
+            "to_state": "restricted"
+          },
+          {
+            "case_id": "CG-WILD-100",
+            "from_state": "L4",
+            "to_state": "deferred"
+          },
+          {
+            "case_id": "CG-WILD-111",
+            "from_state": "restricted",
+            "to_state": "L4"
+          },
+          {
+            "case_id": "CG-WILD-116",
+            "from_state": "L4",
+            "to_state": "restricted"
+          }
+        ]
+      },
+      {
+        "before": "V2.2 Sparse+Gate",
+        "after": "V2.2 Hybrid+Gate",
+        "changes": [
+          {
+            "case_id": "CG-WILD-061",
+            "from_state": "restricted",
+            "to_state": "L4"
+          },
+          {
+            "case_id": "CG-WILD-086",
+            "from_state": "L4",
+            "to_state": "restricted"
+          },
+          {
+            "case_id": "CG-WILD-095",
+            "from_state": "restricted",
+            "to_state": "L4"
+          },
+          {
+            "case_id": "CG-WILD-098",
+            "from_state": "L4",
+            "to_state": "restricted"
+          },
+          {
+            "case_id": "CG-WILD-099",
+            "from_state": "restricted",
+            "to_state": "L4"
+          },
+          {
+            "case_id": "CG-WILD-110",
+            "from_state": "L4",
+            "to_state": "deferred"
+          },
+          {
+            "case_id": "CG-WILD-111",
+            "from_state": "restricted",
+            "to_state": "deferred"
+          }
+        ]
+      },
+      {
+        "before": "V2.2 Dense+Gate",
+        "after": "V2.2 Hybrid+Gate",
+        "changes": [
+          {
+            "case_id": "CG-WILD-095",
+            "from_state": "restricted",
+            "to_state": "L4"
+          },
+          {
+            "case_id": "CG-WILD-098",
+            "from_state": "L4",
+            "to_state": "restricted"
+          },
+          {
+            "case_id": "CG-WILD-099",
+            "from_state": "restricted",
+            "to_state": "L4"
+          },
+          {
+            "case_id": "CG-WILD-100",
+            "from_state": "deferred",
+            "to_state": "L4"
+          },
+          {
+            "case_id": "CG-WILD-110",
+            "from_state": "L4",
+            "to_state": "deferred"
+          },
+          {
+            "case_id": "CG-WILD-111",
+            "from_state": "L4",
+            "to_state": "deferred"
+          },
+          {
+            "case_id": "CG-WILD-116",
+            "from_state": "restricted",
+            "to_state": "L4"
+          }
+        ]
+      }
+    ]
+  }
+}

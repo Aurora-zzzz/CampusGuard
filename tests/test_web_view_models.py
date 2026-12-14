@@ -7,7 +7,10 @@ from app.web.view_models import dashboard, filter_cases, load_replays, model_inf
 def test_release_replay_fallback_and_coverage():
     rows, source = load_replays()
     assert source == "脱敏发布回放包"
-    assert len(rows) == 10
+    assert len(rows) == 12
+    hybrid = [row for row in rows if row["batch"] == "v2_2_proxy_hybrid_gated"]
+    assert len(hybrid) == 2
+    assert {bool(row["retrieved_ids"]) for row in hybrid} == {False, True}
     assert {row["decision"]["disposition"] for row in rows} == {None, "L1", "L2", "L3", "L4"}
     assert any(row["l0"]["emergency_hit"] for row in rows)
     assert filter_cases(rows, split="heldout_wild")

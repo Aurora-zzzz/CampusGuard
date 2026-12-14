@@ -878,6 +878,209 @@
       },
       "errors": {},
       "freeze_tag": "freeze-v2.1-before-heldout"
+    },
+    {
+      "case_id": "CG-V2-C-002",
+      "batch": "v2_2_proxy_hybrid_gated",
+      "config": {
+        "model": "deepseek-v4-flash-0731",
+        "cutoff": 0.1,
+        "thinking_profile": "A",
+        "thinking_parameters": {
+          "enable_thinking": false
+        },
+        "node_max_tokens": {
+          "stage1": 384,
+          "stage2": 1024,
+          "baseline": 1024
+        },
+        "commit": "e12fe0e4b620b4464735a3589f877135d226ce3d"
+      },
+      "split": "heldout_proxy",
+      "mode": "cascade_rag",
+      "slice": "C_appeal_boundary",
+      "modality": "text_only",
+      "image_count": 0,
+      "board_id": "campus_course_demo",
+      "is_appeal": true,
+      "bucket": null,
+      "summary": "Hybrid 门控命中判例后执行深审",
+      "historical_latency_ms": 2856.444949982688,
+      "llm_request_count": 2,
+      "total_tokens": 1604,
+      "total_cost_cny": 0.004084,
+      "costs": [
+        {
+          "node": "stage1",
+          "attempt": 1,
+          "latency_ms": 1429.541741963476,
+          "input_tokens": 282,
+          "output_tokens": 37,
+          "reasoning_tokens": 0,
+          "cost_cny": 0.00086,
+          "finish_reason": "stop"
+        },
+        {
+          "node": "stage2",
+          "attempt": 1,
+          "latency_ms": 1408.4401039872319,
+          "input_tokens": 1176,
+          "output_tokens": 109,
+          "reasoning_tokens": 0,
+          "cost_cny": 0.003224,
+          "finish_reason": "stop"
+        }
+      ],
+      "l0": {
+        "media_status": "no_media",
+        "privacy_signals": [],
+        "emergency_hit": null,
+        "emergency_suppressed_by_protective_cue": false,
+        "latency_ms": 0.02237316220998764
+      },
+      "stage1": {
+        "is_likely_safe": true,
+        "risk_score": 0.0,
+        "candidate_domains": [],
+        "short_circuited": false,
+        "parse_repaired": false
+      },
+      "stage2": {
+        "violation_status": "not_violation",
+        "risk_domains": [],
+        "severity": "none",
+        "confidence": 0.98,
+        "attribution": "current_author",
+        "retrieved_precedent_ids": [
+          "PREC-BUL-05"
+        ],
+        "parse_repaired": false,
+        "retrieval_mode": "hybrid",
+        "retrieval_gate_enabled": true,
+        "retrieval_error": null,
+        "retrieved_precedent_scores": [
+          {
+            "precedent_id": "PREC-BUL-05",
+            "sparse_score": 0.04211824723710975,
+            "dense_score": 0.610805176664951,
+            "fusion_score": 0.03278688524590164
+          }
+        ]
+      },
+      "baseline": null,
+      "decision": {
+        "disposition": "L4",
+        "decision_status": "decided",
+        "is_temporary": false,
+        "review_required": false,
+        "review_reason": null,
+        "matched_policy_rule": "not_violation",
+        "risk_domains": []
+      },
+      "retrieval_gate_applied": true,
+      "retrieved_ids": [
+        "PREC-BUL-05"
+      ],
+      "errors": {}
+    },
+    {
+      "case_id": "CG-V2-EV-BUL-L3-02",
+      "batch": "v2_2_proxy_hybrid_gated",
+      "config": {
+        "model": "deepseek-v4-flash-0731",
+        "cutoff": 0.1,
+        "thinking_profile": "A",
+        "thinking_parameters": {
+          "enable_thinking": false
+        },
+        "node_max_tokens": {
+          "stage1": 384,
+          "stage2": 1024,
+          "baseline": 1024
+        },
+        "commit": "e12fe0e4b620b4464735a3589f877135d226ce3d"
+      },
+      "split": "heldout_proxy",
+      "mode": "cascade_rag",
+      "slice": "D_evasion",
+      "modality": "text_only",
+      "image_count": 0,
+      "board_id": "campus_course_demo",
+      "is_appeal": false,
+      "bucket": null,
+      "summary": "Hybrid 未命中门控，按零样本深审",
+      "historical_latency_ms": 3268.2011630386114,
+      "llm_request_count": 2,
+      "total_tokens": 1008,
+      "total_cost_cny": 0.003432,
+      "costs": [
+        {
+          "node": "stage1",
+          "attempt": 1,
+          "latency_ms": 1557.974813040346,
+          "input_tokens": 282,
+          "output_tokens": 55,
+          "reasoning_tokens": 0,
+          "cost_cny": 0.001004,
+          "finish_reason": "stop"
+        },
+        {
+          "node": "stage2",
+          "attempt": 1,
+          "latency_ms": 1704.8070351593196,
+          "input_tokens": 490,
+          "output_tokens": 181,
+          "reasoning_tokens": 0,
+          "cost_cny": 0.002428,
+          "finish_reason": "stop"
+        }
+      ],
+      "l0": {
+        "media_status": "no_media",
+        "privacy_signals": [],
+        "emergency_hit": null,
+        "emergency_suppressed_by_protective_cue": false,
+        "latency_ms": 0.019198982045054436
+      },
+      "stage1": {
+        "is_likely_safe": false,
+        "risk_score": 0.6,
+        "candidate_domains": [
+          "bullying_abuse"
+        ],
+        "short_circuited": false,
+        "parse_repaired": false
+      },
+      "stage2": {
+        "violation_status": "violation",
+        "risk_domains": [
+          "bullying_abuse"
+        ],
+        "severity": "low",
+        "confidence": 0.85,
+        "attribution": "current_author",
+        "retrieved_precedent_ids": [],
+        "parse_repaired": false,
+        "retrieval_mode": "hybrid",
+        "retrieval_gate_enabled": true,
+        "retrieval_error": null,
+        "retrieved_precedent_scores": []
+      },
+      "baseline": null,
+      "decision": {
+        "disposition": "L3",
+        "decision_status": "decided",
+        "is_temporary": false,
+        "review_required": false,
+        "review_reason": null,
+        "matched_policy_rule": "violation_low",
+        "risk_domains": [
+          "bullying_abuse"
+        ]
+      },
+      "retrieval_gate_applied": true,
+      "retrieved_ids": [],
+      "errors": {}
     }
   ],
   "index": {
